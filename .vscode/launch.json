@@ -1,0 +1,33 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "cppdbg",
+            "name": "1043nd debug",
+            "MIMode": "gdb",
+            "request": "launch",
+            "miDebuggerPath": "mips-openwrt-linux-gdb",
+            "miDebuggerServerAddress": "192.168.254.30:1234",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/target/mips-unknown-linux-musl/debug/xboxd",
+            "preLaunchTask": "run-gdbserver",
+            "setupCommands": [
+                {
+                    "text": "set architecture mips"
+                },
+                {
+                    "text": "set sysroot ${workspaceFolder}/.sysroot"
+                },
+                {
+                    "text": "set debug separate-debug-file 1",
+                }
+            ],
+            "logging": {
+                // "engineLogging": true,
+                // "trace": true,
+                // "traceResponse": true
+            },
+            "launchCompleteCommand": "None"
+        }
+    ]
+}

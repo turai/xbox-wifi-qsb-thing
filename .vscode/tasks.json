@@ -1,0 +1,130 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "mips-build-release",
+            "type": "shell",
+            "command": "direnv",
+            "args": [
+                "exec",
+                ".",
+                "cargo",
+                "+nightly",
+                "build",
+                "-Zbuild-std=std",
+                "--target",
+                "mips-unknown-linux-musl",
+                "--release"
+            ],
+            "options": {
+                "env": {
+                    "RUSTFLAGS": "-Zlocation-detail=none -Zfmt-debug=none"
+                }
+            },
+            "problemMatcher": "$rustc"
+        },
+        {
+            "label": "upload-mips-build-release",
+            "command": "scp",
+            "args": [
+                "-F/dev/null",
+                "-oHostKeyAlgorithms=+ssh-rsa",
+                "-oUserKnownHostsFile=/dev/null",
+                "-oStrictHostKeyChecking=no",
+                "-O",
+                "target/mips-unknown-linux-musl/release/xboxd",
+                "root@192.168.254.30:/tmp/xboxd"
+            ],
+            "dependsOn": "mips-build-release",
+            "problemMatcher": []
+        },
+        {
+            "label": "mips-build-debug",
+            "type": "shell",
+            "command": "direnv",
+            "args": [
+                "exec",
+                ".",
+                "cargo",
+                "+nightly",
+                "build",
+                "-Zbuild-std=std",
+                "--target",
+                "mips-unknown-linux-musl"
+            ],
+            "problemMatcher": "$rustc"
+        },
+        {
+            "label": "mips-strip-dsyms",
+            "type": "shell",
+            "command": "direnv",
+            "args": [
+                "exec",
+                ".",
+                "mips-openwrt-linux-strip",
+                "target/mips-unknown-linux-musl/debug/xboxd",
+                "-o",
+                "target/mips-unknown-linux-musl/debug/xboxd.smol"
+            ],
+            "problemMatcher": [],
+            "dependsOn": "mips-build-debug"
+        },
+        {
+            "label": "mips-add-debuglink",
+            "command": "direnv",
+            "args": [
+                "exec",
+                ".",
+                "mips-openwrt-linux-objcopy",
+                "--add-gnu-debuglink=target/mips-unknown-linux-musl/debug/xboxd",
+                "target/mips-unknown-linux-musl/debug/xboxd.smol"
+            ],
+            "dependsOn": "mips-strip-dsyms"
+        },
+        {
+            "label": "kill-gdbserver",
+            "command": "ssh",
+            "args": [
+                "-F/dev/null",
+                "-oHostKeyAlgorithms=+ssh-rsa",
+                "-oUserKnownHostsFile=/dev/null",
+                "-oStrictHostKeyChecking=no",
+                "root@192.168.254.30",
+                "sh",
+                "-c",
+                "'killall gdbserver || true ; cat /dev/null > /tmp/xboxd.log'"
+            ],
+            "dependsOn": "mips-add-debuglink"
+        },
+        {
+            "label": "upload-mips-build-debug",
+            "command": "scp",
+            "args": [
+                "-F/dev/null",
+                "-oHostKeyAlgorithms=+ssh-rsa",
+                "-oUserKnownHostsFile=/dev/null",
+                "-oStrictHostKeyChecking=no",
+                "-O",
+                "target/mips-unknown-linux-musl/debug/xboxd.smol",
+                "root@192.168.254.30:/tmp/xboxd"
+            ],
+            "dependsOn": "kill-gdbserver"
+        },
+        {
+            "label": "run-gdbserver",
+            "command": "ssh",
+            "args": [
+                "-F/dev/null",
+                "-oHostKeyAlgorithms=+ssh-rsa",
+                "-oUserKnownHostsFile=/dev/null",
+                "-oStrictHostKeyChecking=no",
+                "root@192.168.254.30",
+                "sh",
+                "-c",
+                "'killall gdbserver; gdbserver 0.0.0.0:1234 /tmp/xboxd >/tmp/xboxd.log 2>&1 &'"
+            ],
+            "dependsOn": "upload-mips-build-debug",
+            "problemMatcher": []
+        }
+    ]
+}

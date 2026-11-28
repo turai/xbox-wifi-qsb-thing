@@ -1,0 +1,55 @@
+#!/bin/sh
+
+CHMOD="/bin/chmod"
+TOUCH="/bin/touch"
+UCI="/sbin/uci"
+
+CFG_PATH="/etc/config/xboxd"
+
+"$UCI" -q get xboxd.bridge > /dev/null && exit 0
+
+"$TOUCH" "$CFG_PATH"
+"$UCI" -q batch <<'EOF'
+set xboxd.bridge=bridge-setup
+set xboxd.bridge.wired_interface='@@WIRED_IFACE@@'
+set xboxd.secrets=oem-secrets
+set xboxd.secrets.hmac_key='@@HMAC_KEY@@'
+set xboxd.secrets.hmac_salt='@@HMAC_SALT@@'
+set xboxd.secrets.copyright='@@COPYRIGHT@@'
+set xboxd.settings=user-settings
+set xboxd.settings.xdk_mode='0'
+set xboxd.console=console
+set xboxd.console.mac_addr='00:00:00:00:00:00'
+set xboxd.console.last_dhcp_ip='0.0.0.0'
+delete network.@device[0]
+delete network.globals
+delete network.lan
+delete network.wan
+delete network.wan6
+set network.xbox=interface
+set network.xbox.proto='none'
+set network.xbox.device='@@WIRED_IFACE@@'
+set network.xbox.multipath='off'
+set network.xbox.auto='1'
+set wireless.radio0.country='@@WIFI_REGULATORY_DOMAIN@@'
+set wireless.radio0.disabled='0'
+set wireless.wifinet0=wifi-iface
+set wireless.wifinet0.device='@@WIRELESS_RADIO@@'
+set wireless.wifinet0.ifname='phy0'
+set wireless.wifinet0.mode='sta'
+set wireless.wifinet0.network='xbox'
+set wireless.wifinet0.disabled='1'
+set wireless.wifinet1=wifi-iface
+set wireless.wifinet1.device='@@WIRELESS_RADIO@@'
+set wireless.wifinet1.ifname='phy0-xdk'
+set wireless.wifinet1.mode='sta'
+set wireless.wifinet1.network='xbox'
+set wireless.wifinet1.disabled='1'
+commit xboxd
+commit network
+commit wireless
+EOF
+
+"$CHMOD" 600 "$CFG_PATH"
+
+exit 0

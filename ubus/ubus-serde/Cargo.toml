@@ -1,0 +1,9 @@
+[package]
+name = "ubus-serde"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ubus-sys = { path = "../ubus-sys" }
+paste.workspace = true
+serde = { workspace = true, features = ["derive"] }

@@ -1,0 +1,16 @@
+{
+    "files.exclude": {
+        "**/.sysroot": true
+    },
+    "rust-analyzer.files.exclude": [
+        ".sysroot"
+    ],
+    "rust-analyzer.cargo.target": "mips-unknown-linux-musl",
+    //"rust-analyzer.cargo.target": "x86_64-unknown-linux-gnu",
+    "rust-analyzer.server.extraEnv": {
+        "RUSTUP_HOME": "/home/turai/Development/xboxd/.rustup"
+    },
+    "rust-analyzer.cargo.extraEnv": {
+        "RUSTUP_HOME": "/home/turai/Development/xboxd/.rustup"
+    }
+}

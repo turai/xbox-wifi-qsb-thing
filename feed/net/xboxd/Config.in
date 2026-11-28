@@ -1,0 +1,24 @@
+if PACKAGE_xboxd
+menu "xboxd setup"
+    config XBOXD_WIRED_IFACE
+        string "wired interface"
+        default "eth0.2"
+    comment "When XDK compatibility is enabled, an extra interface is created with an -xdk suffix, using the paired Xbox's MAC address + 1."
+    config XBOXD_WIRELESS_RADIO
+        string "wireless radio"
+        default "radio0"
+    config XBOXD_WIFI_REGULATORY_DOMAIN
+        string "wifi regulatory domain"
+        default "HU"
+    comment "Secrets can be baked into the firmware"
+    config XBOXD_HMAC_KEY
+        string "hmac key - hex"
+        default "cb275ff238ab61dc8799fa01ad17745e"
+    config XBOXD_HMAC_SALT
+        string "hmac salt - hex"
+        default "46726f6d2069736f6c6174696f6e202f2044656c69766572206d65206f2058626f78202d202f205468726f756768207468652065746865726e65740a436f7079726967687420286329204d6963726f736f667420436f72706f726174696f6e2e20416c6c205269676874732052657365727665642e"
+    config XBOXD_COPYRIGHT
+        string "copyright - hex"
+        default "4465766963652069732058626f7820436f6d70617469626c652e20436f7079726967687420286329204d6963726f736f667420436f72706f726174696f6e2e20416c6c205269676874732052657365727665642e"
+endmenu
+endif

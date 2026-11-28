@@ -1,0 +1,8 @@
+[build]
+# target = "mips-unknown-linux-musl"
+
+[unstable]
+build-std = ["std"]
+
+[target.mips-unknown-linux-musl]
+linker = "mips-openwrt-linux-gcc"

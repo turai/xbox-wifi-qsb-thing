@@ -1,0 +1,12 @@
+.cargo/*
+!.cargo/config.toml
+/.direnv
+/.openwrt-sdk
+/.rustup
+/.sysroot
+/dist
+pcb/qsb-backups
+pcb/production/backups
+target
+*.c
+*.bin
