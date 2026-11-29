@@ -3,18 +3,25 @@
 set -e
 
 OPENWRT_TAG="v25.12.6"
+INCREMENTAL="${1:-0}"
 
 apt update
 DEBIAN_FRONTEND=noninteractive apt -y install gawk bzip2 make gcc g++ python3 libncurses-dev file git wget unzip rsync curl zlib1g-dev xz-utils libclang1-21 python3-setuptools swig srecord
-git clone -b "$OPENWRT_TAG" --single-branch https://github.com/openwrt/openwrt /openwrt
+if [ "$INCREMENTAL" -eq 0 ]; then
+    git clone -b "$OPENWRT_TAG" --single-branch https://github.com/openwrt/openwrt /openwrt
+fi
 cd /openwrt
-git apply /src/openwrt/downstream.patch
-cp feeds.conf.default feeds.conf
-echo "src-link xboxd /src/feed" >> feeds.conf
-./scripts/feeds update -a
-./scripts/feeds install -a -p xboxd
-cp /src/openwrt/fakemn_defconfig .config
-make defconfig
+if [ "$INCREMENTAL" -eq 0 ]; then
+    git apply /src/openwrt/downstream.patch
+    cp feeds.conf.default feeds.conf
+    echo "src-link xboxd /src/feed" >> feeds.conf
+    ./scripts/feeds update -a
+    ./scripts/feeds install -a -p xboxd
+    cp /src/openwrt/fakemn_defconfig .config
+    make defconfig
+else
+    make package/xboxd/clean
+fi
 FORCE_UNSAFE_CONFIGURE=1 make -j$(nproc)
 cp bin/targets/ramips/mt76x8/openwrt-ramips-mt76x8-hilink_hlk-7628n-squashfs-sysupgrade.bin /dist/
 cp bin/targets/ramips/mt76x8/u-boot-mt7628_hilink/u-boot-with-spl.bin /dist/

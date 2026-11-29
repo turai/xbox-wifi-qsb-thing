@@ -36,6 +36,7 @@ Another option is what [grumblymanx3495](https://discord.com/channels/7708166169
 
 ## TODO
 - Check if after selecting a WEP network why WEP is not preselected
+- Probably clank port this to C, compiling rustc takes ages.
 - You tell me what I missed, but don't ask for 5GHz on this hardware...
 
 ## AI use

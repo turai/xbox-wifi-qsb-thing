@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 XBOXD_ROOT_DIR := $(shell readlink -f $(CURDIR)/../../..)
 PKG_NAME := xboxd
-PKG_VERSION := 0.1.0
+PKG_VERSION := 0.9.0
 PKG_RELEASE := 1
 PKG_BUILD_DEPENDS := rust/host libubox ubus
 

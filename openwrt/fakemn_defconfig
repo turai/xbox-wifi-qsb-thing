@@ -32,7 +32,7 @@ CONFIG_PACKAGE_libiwinfo=y
 CONFIG_PACKAGE_libiwinfo-data=y
 # CONFIG_PACKAGE_libuclient is not set
 # CONFIG_PACKAGE_libustream-mbedtls is not set
-# CONFIG_PACKAGE_mtd is not set
+CONFIG_PACKAGE_mtd=y
 # CONFIG_PACKAGE_ppp is not set
 CONFIG_PACKAGE_rpcd=y
 CONFIG_PACKAGE_rpcd-mod-iwinfo=y
