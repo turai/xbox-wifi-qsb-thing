@@ -68,6 +68,7 @@ pub enum RadioState {
     Associated = 0x02,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Default, Clone, Copy, PartialEq, BinWrite)]
 #[bw(big)]
 #[bw(repr = u8)]
@@ -99,6 +100,7 @@ impl From<&str> for RegulatoryDomain {
     }
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Default, Clone, Copy, PartialEq, BinWrite)]
 #[bw(big)]
 #[bw(repr = u8)]

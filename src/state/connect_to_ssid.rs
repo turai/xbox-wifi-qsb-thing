@@ -1,5 +1,5 @@
 use crate::{
-    state::{AdapterSettings, AdapterStatus, IFNAME, RADIO, State},
+    state::{AdapterSettings, AdapterStatus, IFNAME, RADIO, State, WirelessIface},
     util::{bytes_to_hex, macaddr_to_string},
     xpp::{
         XppProtocolHandler,
@@ -22,24 +22,6 @@ use ubus::{
 #[derive(Debug, Serialize, Deserialize)]
 struct WirelessRadioChannel {
     channel: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-struct WirelessIface {
-    mode: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    macaddr: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    bssid: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    ssid: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    key: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    key1: Option<String>,
-    #[serde(default)]
-    encryption: String,
-    disabled: bool,
 }
 
 #[derive(Serialize, Deserialize)]

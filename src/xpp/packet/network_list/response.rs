@@ -4,12 +4,24 @@ use crate::{
         XppPacketType,
         bacon::TxRateCode,
         bw_util::{brw_write_bitflags, brw_write_bool},
-        handshake::{Cipher, SecurityCapability},
+        handshake::Cipher,
         packet::XppResponse,
     },
 };
 use binrw::BinWrite;
+use bitflags::bitflags;
 use ubus::UbusIwInfoScanResult;
+
+bitflags! {
+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[allow(dead_code)]
+    pub struct NetworkSecurity: u8 {
+        const OPEN = 0x02;
+        const PRIVACY = 0x04;
+        const WPA = 0x10;
+        const WPA2 = 0x20;
+    }
+}
 
 #[derive(Debug, BinWrite)]
 #[bw(big)]
@@ -19,6 +31,7 @@ pub struct NetworkListResponse {
     networks: Vec<Network>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, BinWrite)]
 #[bw(repr = u8)]
 pub enum PhyMode {
@@ -32,13 +45,13 @@ pub enum PhyMode {
 pub struct Network {
     bssid: [u8; 6],
     #[bw(write_with = brw_write_bool)]
-    has_authentication: bool,
+    is_infrastructure: bool,
     ssid_length: u8,
     ssid: [u8; 32],
     phy_mode: PhyMode,
     channel: u8,
     #[bw(write_with = brw_write_bitflags)]
-    security_capabilities: SecurityCapability,
+    security_status: NetworkSecurity,
     #[bw(write_with = brw_write_bitflags)]
     cipher_capabilities: Cipher,
     signal: u8,
@@ -52,40 +65,21 @@ impl NetworkListResponse {
             .iter()
             .take(16)
             .filter_map(|network| {
-                let (sec_caps, ciphers, has_authentication) = if network.encryption.enabled {
+                let (sec_caps, ciphers) = if network.encryption.enabled {
                     if network
                         .encryption
                         .wpa
                         .as_ref()
                         .is_some_and(|wpa| !wpa.is_empty())
                     {
-                        let (security_capabilities, cipher_capabilities) =
-                            Self::wpa_security_bits(network);
-                        (security_capabilities, cipher_capabilities, true)
-                    } else if network.encryption.ciphers.as_ref().is_some_and(|ciphers| {
-                        ciphers
-                            .iter()
-                            .any(|cipher| cipher == "wep-40" || cipher == "wep-104")
-                    }) {
-                        let wep_cipher = network
-                            .encryption
-                            .ciphers
-                            .as_ref()
-                            .map(|ciphers| {
-                                if ciphers.iter().any(|c| c == "wep-104") {
-                                    Cipher::WEP_128
-                                } else {
-                                    Cipher::WEP_64
-                                }
-                            })
-                            .unwrap_or(Cipher::WEP_64);
-                        (SecurityCapability::empty(), wep_cipher, true)
+                        Self::wpa_security_bits(network)
                     } else {
-                        (SecurityCapability::empty(), Cipher::NONE, false)
+                        Self::wep_security_bits(network)
                     }
                 } else {
-                    (SecurityCapability::empty(), Cipher::NONE, false)
+                    (NetworkSecurity::OPEN, Cipher::NONE)
                 };
+                let is_infrastructure = network.mode == "Master";
                 let mut ssid_ = [0u8; 32];
                 let (ssid, ssid_length) = network
                     .ssid
@@ -95,12 +89,12 @@ impl NetworkListResponse {
                 ssid_[..ssid_length].copy_from_slice(&ssid.as_bytes()[..ssid_length]);
                 Some(Network {
                     bssid: string_to_macaddr(&network.bssid),
-                    has_authentication,
+                    is_infrastructure,
                     ssid_length: ssid_length as u8,
                     ssid: ssid_,
                     phy_mode: PhyMode::G, // Default to G, not visible anyway
                     channel: network.channel as u8,
-                    security_capabilities: sec_caps,
+                    security_status: sec_caps,
                     cipher_capabilities: ciphers,
                     signal: if network.quality_max > 0 {
                         ((network.quality * 255 / network.quality_max).min(255)) as u8
@@ -128,25 +122,39 @@ impl NetworkListResponse {
         }
     }
 
-    fn wpa_security_bits(network: &UbusIwInfoScanResult) -> (SecurityCapability, Cipher) {
-        let mut security_caps = SecurityCapability::WPA1_RSN_CAPABLE;
+    fn wep_security_bits(network: &UbusIwInfoScanResult) -> (NetworkSecurity, Cipher) {
+        let has_cipher = |needle: &str| {
+            network
+                .encryption
+                .wep
+                .iter()
+                .chain(network.encryption.ciphers.iter())
+                .flatten()
+                .any(|c| c == needle)
+        };
+        let wep_128 = has_cipher("wep-104");
+        let wep_64 = has_cipher("wep-40");
+        match (wep_128, wep_64) {
+            (true, _) => (NetworkSecurity::PRIVACY, Cipher::WEP_128),
+            (false, true) => (NetworkSecurity::PRIVACY, Cipher::WEP_64),
+            (false, false) => (NetworkSecurity::empty(), Cipher::NONE),
+        }
+    }
+
+    fn wpa_security_bits(network: &UbusIwInfoScanResult) -> (NetworkSecurity, Cipher) {
         let mut cipher_caps = Cipher::empty();
         if let Some(ciphers) = &network.encryption.ciphers {
             for cipher in ciphers {
                 match cipher.as_str() {
-                    "tkip" => {
-                        security_caps |= SecurityCapability::WPA_TKIP;
-                        cipher_caps |= Cipher::WPA2_TKIP;
-                    }
+                    "tkip" => cipher_caps |= Cipher::WPA2_TKIP,
                     "ccmp" | "ccmp-256" | "gcmp-256" | "aes-ocb" => {
-                        security_caps |= SecurityCapability::WPA_CCMP_AES;
                         cipher_caps |= Cipher::WPA_CCMP_AES | Cipher::WPA2_CCMP_AES;
                     }
                     _ => {}
                 }
             }
         }
-        (security_caps, cipher_caps)
+        (NetworkSecurity::WPA, cipher_caps)
     }
 }
 

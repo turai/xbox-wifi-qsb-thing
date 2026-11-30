@@ -42,6 +42,24 @@ pub(crate) const XPP_RECV_BUF_SIZE: usize = 1500;
 pub(crate) const RADIO: &str = "radio0";
 pub(crate) const IFNAME: &str = "phy0";
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub(crate) struct WirelessIface {
+    mode: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    macaddr: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    bssid: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    ssid: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    key: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    key1: Option<String>,
+    #[serde(default)]
+    encryption: String,
+    disabled: bool,
+}
+
 #[derive(Debug)]
 pub struct Secrets {
     pub hmac_key: [u8; 16],
@@ -197,8 +215,7 @@ impl<'a> State<'a> {
                         | Cipher::WPA2_CCMP_AES,
                     allowed_channels: ChannelAllowList::all(),
                     radio_mode_capability: RadioModeCapability::CAP_802_11_B
-                        | RadioModeCapability::CAP_802_11_G
-                        | RadioModeCapability::CAP_AD_HOC,
+                        | RadioModeCapability::CAP_802_11_G,
                     dhcp_state: DhcpState::NoDhcp,
                     current_ip: [0u8; 4],
                     radio_active: false,

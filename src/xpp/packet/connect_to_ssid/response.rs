@@ -1,6 +1,7 @@
 use crate::xpp::{XppPacketType, packet::XppResponse};
 use binrw::BinWrite;
 
+#[allow(dead_code)]
 #[derive(Debug, PartialEq, Eq, BinWrite)]
 #[bw(repr = u8)]
 pub enum ConnectToSsidResult {

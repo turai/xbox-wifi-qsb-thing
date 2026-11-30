@@ -1,5 +1,5 @@
 use crate::{
-    state::{AdapterSettings, AdapterStatus, IFNAME, RADIO},
+    state::{AdapterSettings, AdapterStatus, IFNAME, RADIO, WirelessIface},
     util::string_to_macaddr,
     xpp::{
         adapter_info::{AuthType, RadioState},
@@ -8,8 +8,8 @@ use crate::{
     },
 };
 use ubus::{
-    UbusConnection, UbusEmpty, UbusIwInfoInfoArgs, UbusUciGetOne, UbusWpaSupplicantIfaceStatusArgs,
-    UbusWpaSupplicantSubscriptionEventState,
+    UbusConnection, UbusEmpty, UbusIwInfoInfoArgs, UbusUciGet, UbusUciGetOne,
+    UbusWpaSupplicantIfaceStatusArgs, UbusWpaSupplicantSubscriptionEventState,
 };
 
 pub async fn update_adapter_status(
@@ -45,6 +45,14 @@ pub async fn update_adapter_status(
         .map(|result| result.value)
         .unwrap_or_default();
     let is_adhoc = mode == "adhoc";
+    let iface_config = uci
+        .get::<WirelessIface>(UbusUciGet {
+            config: "wireless",
+            section: "wifinet0",
+        })
+        .await
+        .map(|result| result.values)
+        .ok();
     if network_wireless_status
         .interfaces
         .iter()
@@ -74,8 +82,18 @@ pub async fn update_adapter_status(
         adapter_status.radio_state = RadioState::Idle;
     }
     if let Some(iwinfo_info) = &iwinfo_info {
-        adapter_status.bssid = iwinfo_info.bssid.as_ref().map(string_to_macaddr);
+        adapter_status.bssid = iwinfo_info
+            .bssid
+            .as_ref()
+            .map(string_to_macaddr)
+            .or_else(|| {
+                iface_config
+                    .as_ref()
+                    .and_then(|c| c.bssid.as_ref().map(string_to_macaddr))
+            });
         if let Some(ssid) = iwinfo_info.ssid.clone() {
+            adapter_status.ssid = ssid;
+        } else if let Some(ssid) = iface_config.as_ref().and_then(|c| c.ssid.clone()) {
             adapter_status.ssid = ssid;
         }
         let quality = iwinfo_info.signal.unwrap_or(-91).clamp(-91, 0) as i8;

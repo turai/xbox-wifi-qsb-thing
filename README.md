@@ -35,7 +35,6 @@ If the above took your enthusiasm away, rightfully so — get this instead once 
 Another option is what [grumblymanx3495](https://discord.com/channels/770816616937160745/770816617499590668/1575310813357678612) posted on Discord. I can't find the repository for it.
 
 ## TODO
-- Check if after selecting a WEP network why WEP is not preselected
 - Probably clank port this to C, compiling rustc takes ages.
 - You tell me what I missed, but don't ask for 5GHz on this hardware...
 
@@ -210,6 +209,9 @@ I don't know if the original adapter supported working with devkits, but mine do
 
 Yes, you can make your own wireless LAN party. Configure the ad-hoc network as you're supposed to — follow the MN-740 manual to set up system link.
 In case you're reusing xboxd on a different device, make sure to build a custom OpenWrt image with `CONFIG_WPA_ENABLE_WEP=y` — this is required for WEP support; by default, it's disabled for obvious reasons.
+
+You have to select WEP manually, since the cipher length isn't broadcast in Wi-Fi beacons. I could patch OpenWrt to preselect WEP-64, but in my opinion it's not worth it.
+
 Here's a video of it working, GitHub refuses to put an embed player there:
 
 [![System Link](https://img.youtube.com/vi/Noy0kQxrdAc/0.jpg)](https://www.youtube.com/watch?v=Noy0kQxrdAc)

@@ -71,8 +71,8 @@ bitflags! {
     #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
     pub struct RadioModeCapability: u8 {
         const CAP_802_11_B = 0x01;
-        const CAP_802_11_G = 0x02;
-        const CAP_AD_HOC = 0x04; // invalid for hs
+        const CAP_802_11_A = 0x02;
+        const CAP_802_11_G = 0x04;
     }
 }
 
@@ -85,6 +85,7 @@ pub enum DhcpState {
     Manual = 0x02,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, BinWrite)]
 #[bw(repr = u8)]
 pub enum AuthStatus {
@@ -94,6 +95,7 @@ pub enum AuthStatus {
     WepAssocInProgress = 0x03,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, BinWrite)]
 #[bw(repr = u8)]
 pub enum AuthAlgorithm {
