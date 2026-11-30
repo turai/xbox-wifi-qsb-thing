@@ -1,5 +1,7 @@
 # An internal WiFi adapter for the Original Xbox
 
+**At this point, the project is public because I've decided it's good enough to no longer keep private. If you choose to build it, expect bugs and stability issues, especially with the Prom fork. Most features work, but there are minor issues here and there. I'm not aware of any major problems right now.**
+
 This is a quick solder board carrying a router module, running OpenWrt. It makes the
 Xbox think it's using the original MN-740 accessory, which I was never able to obtain.
 It behaves exactly like one: it is an L2 bridge, supports the exact same raw Ethernet-based communication protocol, and adds a few extra opcodes (e.g. you can upgrade its firmware).
