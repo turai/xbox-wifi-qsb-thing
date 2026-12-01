@@ -138,8 +138,8 @@ async fn process_adhoc(
         return ConnectToSsidResponse::new(ConnectToSsidResult::Error);
     };
     let (encryption, key, key1) = match (req.get_wpa_auth_encoding(), req.get_initial_enc_type()) {
-        (Some(WpaAuthEncoding::WpaEnterprise), Some(EncodingType::Unspecified)) => {
-            // no support for wpa enterprise
+        (Some(WpaAuthEncoding::WpaAdHoc), Some(EncodingType::Unspecified)) => {
+            // no support for wpa in ad-hoc
             return ConnectToSsidResponse::new(ConnectToSsidResult::Error);
         }
         (Some(WpaAuthEncoding::Open), Some(EncodingType::Wep64)) => {
@@ -296,13 +296,13 @@ async fn process_infrastructure(
     };
     let (encryption, key, key1) = match (req.get_wpa_auth_encoding(), req.get_initial_enc_type()) {
         (
-            Some(WpaAuthEncoding::WpaEnterprise),
+            Some(WpaAuthEncoding::WpaAdHoc),
             Some(EncodingType::Open | EncodingType::Unspecified),
         ) => {
-            // no support for wpa enterprise
+            // no support for wpa in ad-hoc
             return ConnectToSsidResponse::new(ConnectToSsidResult::Error);
         }
-        (Some(WpaAuthEncoding::WpaRsn), Some(EncodingType::Open | EncodingType::Unspecified)) => {
+        (Some(WpaAuthEncoding::WpaInfra), Some(EncodingType::Open | EncodingType::Unspecified)) => {
             let Some(preshared_key) = req.get_wpa_passphrase().and_then(trim_nul).or_else(|| {
                 // only fall back to existing psk if it was already wpa - not sure if this can happen
                 if current_interface_config

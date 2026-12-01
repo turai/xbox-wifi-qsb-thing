@@ -35,8 +35,8 @@ pub struct NetworkListResponse {
 #[derive(Debug, Clone, Copy, BinWrite)]
 #[bw(repr = u8)]
 pub enum PhyMode {
-    A = 0x00,
-    B = 0x01,
+    B = 0x00,
+    A = 0x01,
     G = 0x02,
 }
 
@@ -92,7 +92,7 @@ impl NetworkListResponse {
                     is_infrastructure,
                     ssid_length: ssid_length as u8,
                     ssid: ssid_,
-                    phy_mode: PhyMode::G, // Default to G, not visible anyway
+                    phy_mode: Self::phy_mode(network),
                     channel: network.channel as u8,
                     security_status: sec_caps,
                     cipher_capabilities: ciphers,
@@ -119,6 +119,16 @@ impl NetworkListResponse {
         Self {
             num_networks: networks.len() as u8,
             networks,
+        }
+    }
+
+    fn phy_mode(network: &UbusIwInfoScanResult) -> PhyMode {
+        if (2412u32..=2484).contains(&network.mhz) {
+            PhyMode::G
+        } else if (5160u32..=7125).contains(&network.mhz) {
+            PhyMode::A
+        } else {
+            PhyMode::B
         }
     }
 

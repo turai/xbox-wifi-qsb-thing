@@ -14,8 +14,8 @@ use std::{
 #[brw(repr = u8)]
 pub enum WpaAuthEncoding {
     Open = 0x00,
-    WpaRsn = 0x10,
-    WpaEnterprise = 0x20,
+    WpaInfra = 0x10,
+    WpaAdHoc = 0x20,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, BinRead)]
