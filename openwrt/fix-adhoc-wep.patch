@@ -1,0 +1,117 @@
+--- a/package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc
++++ b/package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc
+@@ -41,7 +41,7 @@
+ 			push(cmd, wdev.bssid);
+ 		for (let key in [ "beacon-interval", "basic-rates", "mcast-rate", "keys" ])
+ 			if (wdev[key])
+-				push(cmd, key, wdev[key]);
++				push(cmd, key == "keys" ? "key" : key, wdev[key]);
+ 		system(cmd);
+ 	} else if (wdev.mode == "mesh") {
+ 		let cmd = [ "iw", "dev", ifname, "mesh", "join", wdev.ssid ];
+--- a/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh
++++ b/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh
+@@ -277,8 +277,13 @@
+ 			config_add(config, "basic-rates", supplicant.ratelist(basic_rate_list));
+ 			config_add(config, "mcast-rate", supplicant.ratestr(v.config.mcast_rate));
+ 			config_add(config, "beacon-interval", data.config.beacon_int);
+-			if (mode == "adhoc")
++			if (mode == "adhoc") {
+ 				config_add(config, "bssid", v.config.bssid);
++				if (v.config.encryption && wildcard(v.config.encryption, 'wep*')) {
++					config.htmode = 'NOHT';
++					config_add(config, "keys", iface.build_adhoc_keys(v.config));
++				}
++			}
+ 			if (mode == "mesh") {
+ 				config_add(config, "ssid", v.config.mesh_id);
+ 				config_add_mesh_params(config, v.config);
+--- a/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-iface.json
++++ b/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-iface.json
+@@ -565,6 +565,22 @@
+ 			"description": "Encryption key",
+ 			"type": "string"
+ 		},
++		"key1": {
++			"description": "WEP key 1",
++			"type": "string"
++		},
++		"key2": {
++			"description": "WEP key 2",
++			"type": "string"
++		},
++		"key3": {
++			"description": "WEP key 3",
++			"type": "string"
++		},
++		"key4": {
++			"description": "WEP key 4",
++			"type": "string"
++		},
+ 		"lci": {
+ 			"description": "The content of a LCI measurement subelement",
+ 			"type": "string"
+--- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc
++++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc
+@@ -75,6 +75,10 @@
+ 			config.rsn_override_pairwise_2 = 'GCMP-256';
+ 		break;
+ 
++	case 'wep':
++		config.wpa_pairwise = null;
++		break;
++
+ 	case 'wpa':
+ 	case 'wpa2':
+ 	case 'wpa-mixed':
+@@ -122,6 +126,50 @@
+ 		config.wpa_pairwise ??= 'CCMP';
+ };
+ 
++export function prepare_key_wep(key) {
++	if (!key)
++		return null;
++	key = trim(key);
++	if (key == '')
++		return null;
++	if (substr(key, 0, 2) == 's:')
++		key = substr(key, 2);
++	if (match(key, /^[a-fA-F0-9]+$/) && (length(key) == 10 || length(key) == 26))
++		return key;
++	let out = '';
++	let chars = split(key, '');
++	for (let i = 0; i < length(chars); i++)
++		out += sprintf('%02x', ord(chars[i]));
++	return out;
++};
++
++export function build_adhoc_keys(config) {
++	let keyspec = [];
++	let default_idx = 0;
++	let key = config.key ?? '1';
++	if (key >= '1' && key <= '4')
++		default_idx = ord(key) - ord('1');
++
++	if (!config.key1 && !config.key2 && !config.key3 && !config.key4) {
++		let hex = prepare_key_wep(key);
++		if (hex)
++			push(keyspec, 'd:0:' + hex);
++		return join(' ', keyspec);
++	}
++
++	for (let i = 1; i <= 4; i++) {
++		let k = prepare_key_wep(config['key' + i]);
++		if (!k)
++			continue;
++		let slot = i - 1;
++		let s = slot + ':' + k;
++		if (slot == default_idx)
++			s = 'd:' + s;
++		push(keyspec, s);
++	}
++	return join(' ', keyspec);
++};
++
+ export function wpa_key_mgmt(config, band) {
+ 	if (!config.wpa)
+ 		return;

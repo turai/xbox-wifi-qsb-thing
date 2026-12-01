@@ -3,8 +3,8 @@
 }:
 let
   sdk = pkgs.fetchurl {
-    url = "https://downloads.openwrt.org/releases/25.12.5/targets/ath79/generic/openwrt-sdk-25.12.5-ath79-generic_gcc-14.3.0_musl.Linux-x86_64.tar.zst";
-    sha256 = "sha256-vEMHriBlwMC3yEYnNW6fPTaKWoA8gVUvy3eqA0qEP1o=";
+    url = "https://downloads.openwrt.org/releases/25.12.6/targets/ath79/generic/openwrt-sdk-25.12.6-ath79-generic_gcc-14.3.0_musl.Linux-x86_64.tar.zst";
+    sha256 = "941c19d4787944e569bc0ca7fb4b6d0f4387ba24d188900bf0ffb6787fee31c6";
   };
   sdk-packages = pkgs.lib.escapeShellArgs [
     "libubox"

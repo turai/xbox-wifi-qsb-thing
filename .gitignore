@@ -8,5 +8,6 @@
 pcb/qsb-backups
 pcb/production/backups
 target
+temp
 *.c
 *.bin
