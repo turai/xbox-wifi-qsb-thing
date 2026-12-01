@@ -13,6 +13,8 @@ The implementation is based mostly on what [Professor-jonny](https://github.com/
 and [agarmash](https://github.com/agarmash/XboxWirelessAdapter) provided,
 plus my own deductions.
 
+For firmware upgrades, extra functionality or general recovery, see my [PrometheOS fork](https://github.com/turai/PrometheOS-Firmware/tree/router-setup).
+
 Some obligatory pictures of a slightly abused prototype. Don't worry — the final one looks almost exactly the same, although at the time of writing these are stuck at customs:
 <img width="2048" height="1536" alt="image" src="https://github.com/user-attachments/assets/7643b22d-8dbe-40f9-a3c3-da7ca1c51fc2" />
 <img width="1536" height="2048" alt="image" src="https://github.com/user-attachments/assets/cba34765-0b30-46c1-a338-d0b06660285a" />
@@ -20,7 +22,9 @@ Some obligatory pictures of a slightly abused prototype. Don't worry — the fin
 
 
 My goal was to keep the speeds I'd been getting over wired, which this can indeed achieve given a strong signal. Here's an example copying a game over to the hard drive using UnleashX's FTP server:
+
 <img width="1068" height="237" alt="image" src="https://github.com/user-attachments/assets/0e087c7e-43ac-4155-aba7-610796325b65" />
+
 Most speed testing was done using FATXplorer and my private gvfs-xdon client, with both giving the same 7-8MB/s speeds, same as wired. I don't have any screenshots of those, because I'm lazy.
 
 
@@ -105,6 +109,8 @@ I have a bunch of them. Find a different one if you don't like these; you want I
 
 You can assemble the PCB as you would any other surface-mount board.
 
+Check both the 12V and 3.3V rails for shorts. If the 12V rail is shorted, the Xbox won't power on at all. The buck converter IC can easily develop a short between VIN and its large thermal pad on the underside.
+
 The unpopulated pin header in the top left exposes UART and SPI pins; the top right is for 3.3V power.
 Continue by soldering wires to your SPI programmer and power supply, and ground the reset line to prevent it from booting while you work on the flash image. If you don't have a bench PSU and the SPI programmer has 3.3V exposed, use that — the onboard regulator should be capable of handling the extra load.
 
@@ -143,7 +149,7 @@ expecting it to be fixed anytime soon.
 ### Flash
 
 The `dist` folder now has `openwrt-ramips-mt76x8-hilink_hlk-7628n-xboxd-MA-CA-DD-RR-ES-SS.bin`. Program it
-onto the SPI flash. You only have to write this image the first time; it contains a slimmed-down, newer and faster uboot. For firmware upgrades using my PrometheOS fork, use the squashfs-sysupgrade images, which don't have uboot or the factory data partition.
+onto the SPI flash. You only have to write this image the first time; it contains a slimmed-down, newer and faster uboot. For firmware upgrades using my [PrometheOS fork](https://github.com/turai/PrometheOS-Firmware/tree/router-setup), use the squashfs-sysupgrade images, which don't have uboot or the factory data partition.
 
 In case you're using flashrom, truncate it first to match the flash size:
 ```bash
@@ -194,9 +200,11 @@ Depending on your motherboard, a small piece of electrical insulation is require
 You're pretty much done with board work. One small task remains: cutting a plastic standoff inside the console's case, right under the router. Test-fit first to see which one it is. I wanted to avoid any irreversible modifications, but getting this to fit universally across board revisions while still routing all of the router's required pins made the spot under the IDE connector the best candidate.
 
 If you'd like to plug the hole at the back, 3D print `hole_plug/hole_plug.stl`:
+
 <img width="1024" height="768" alt="27A47F17-2551-4BFC-8B6F-5F02FA5FE8EE_1_105_c" src="https://github.com/user-attachments/assets/cef3501d-60cc-4825-a129-ae2f6c684760" />
 
 Now connect both antennas and place them to your liking, outside the RF shield. Here's the arrangement I use. Ignore the burnt flux and lack of RF shielding — this one has its shield removed:
+
 <img width="768" height="1024" alt="156342C1-50E4-4F2C-A8BB-DF17F4FDBDB0_1_105_c" src="https://github.com/user-attachments/assets/c0a58e9a-baf5-4952-b4b8-b38a1173a7e1" />
 
 Reassemble your Xbox without the top case and turn it on — you should see the LEDs lighting up under the board.
@@ -205,14 +213,14 @@ Use the original dashboard or my PrometheOS fork running on your modchip to fini
 
 ### XDK support
 
-I don't know if the original adapter supported working with devkits, but mine does — enable the setting in PrometheOS. This creates another WiFi interface with the Xbox's MAC address + 1, bridged in exactly the same way as the regular MAC. Use a network with a very strong signal, otherwise debugging will be painful. Very painful.
+I don't know if the original adapter supported working with devkits, but mine does — enable the setting in [PrometheOS](https://github.com/turai/PrometheOS-Firmware/tree/router-setup). This creates another WiFi interface with the Xbox's MAC address + 1, bridged in exactly the same way as the regular MAC. Use a network with a very strong signal, otherwise debugging will be painful. Very painful.
 
 ### Ad-hoc support
 
 Yes, you can make your own wireless LAN party. Configure the ad-hoc network as you're supposed to — follow the MN-740 manual to set up system link.
-In case you're reusing xboxd on a different device, make sure to build a custom OpenWrt image with `CONFIG_WPA_ENABLE_WEP=y` — this is required for WEP support; by default, it's disabled for obvious reasons.
+In case you're reusing xboxd on a different device, make sure to build a custom OpenWrt image with `CONFIG_WPA_ENABLE_WEP=y`, `CONFIG_PACKAGE_iw-full=y` and apply `openwrt/fix-adhoc-wep.patch` — this is required for WEP support; by default, it's disabled for obvious reasons.
 
-You have to select WEP manually, since the cipher length isn't broadcast in Wi-Fi beacons. I could patch OpenWrt to preselect WEP-64, but in my opinion it's not worth it.
+You must manually select the WEP key length (64-bit or 128-bit), as it isn't advertised in Wi-Fi beacons.
 
 Here's a video of it working, GitHub refuses to put an embed player there:
 
