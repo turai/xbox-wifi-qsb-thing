@@ -13,7 +13,6 @@ let
 in
 pkgs.mkShell {
   nativeBuildInputs = with pkgs; [
-    rustup
     gnumake
     git
     zstd
@@ -40,7 +39,6 @@ pkgs.mkShell {
   ];
   shellHook = ''
     export SDK="$PWD/.openwrt-sdk"
-    export RUSTUP_HOME="$PWD/.rustup"
     if [ ! -d "$SDK" ]; then
       mkdir -p "$SDK"
       tar --zstd -xf ${sdk} -C "$SDK" --strip-components=1
@@ -57,16 +55,5 @@ pkgs.mkShell {
     export TARGET_DIR="$SDK/staging_dir/target-mips_24kc_musl"
     export STAGING_DIR="$SDK/staging_dir"
     export PATH="$TOOLCHAIN_DIR/bin:$PATH"
-    export CARGO_TARGET_MIPS_UNKNOWN_LINUX_MUSL_LINKER=mips-openwrt-linux-musl-gcc
-    export LIBCLANG_PATH="${pkgs.llvmPackages.libclang.lib}/lib"
-    export BINDGEN_EXTRA_CLANG_ARGS_mips_unknown_linux_musl="--target=mips-unknown-linux-musl -isystem $TOOLCHAIN_DIR/include -I$TARGET_DIR/usr/include -I$TARGET_DIR/include"
-    # To make tests work
-    export BINDGEN_EXTRA_CLANG_ARGS_x86_64_unknown_linux_gnu="-I${pkgs.libubox}/include -I${pkgs.ubus}/include"
-    export NIX_UBUS_LIBRARY_DIRS="${pkgs.libubox}/lib;${pkgs.ubus}/lib"
-    export TARGET_CC_FOR_CCRS=mips-openwrt-linux-musl-gcc
-    if [ ! -d "$RUSTUP_HOME" ]; then
-      rustup toolchain install nightly
-      rustup component add rust-src --toolchain nightly
-    fi
   ''; 
 }

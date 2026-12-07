@@ -41,7 +41,6 @@ If the above took your enthusiasm away, rightfully so — get this instead once 
 Another option is what [grumblymanx3495](https://discord.com/channels/770816616937160745/770816617499590668/1575310813357678612) posted on Discord. I can't find the repository for it.
 
 ## TODO
-- Probably clank port this to C, compiling rustc takes ages.
 - You tell me what I missed, but don't ask for 5GHz on this hardware...
 
 ## AI use
@@ -49,6 +48,8 @@ Another option is what [grumblymanx3495](https://discord.com/channels/7708166169
 AI was used for writing this README, finding bugs, and a few mundane
 tasks, e.g. major boring refactors. No vibe coding was done. If someone finds this
 project and sees room for improvement, pure vibe PRs are not welcome. This is a passion project — vibe coding would have made it all pointless. I enjoyed making it, and if you want to contribute, you should too. If you don't like my stance, fork it and do whatever you want; I don't care as long as you don't bother me with it.
+
+The daemon was originally written in Rust by hand; the C version was ported from it by an LLM, to cut build times and binary size. The hand-written Rust version remains on the `master` branch.
 
 # Assembly
 
