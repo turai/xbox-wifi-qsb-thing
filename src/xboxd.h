@@ -248,6 +248,8 @@ uint8_t adhoc_channel(const char *country);
 void settings_load(void);
 
 void handle_packet(const struct xpp_req *req);
+void handle_settings(const struct xpp_req *req);
+void handle_settings_update(const struct xpp_req *req);
 void restart_wireless(void);
 
 struct sha1_ctx {

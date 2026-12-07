@@ -101,16 +101,6 @@ void status_init(void)
 	st->adhoc_channel = 0x02;
 }
 
-void settings_load(void)
-{
-	char v[4];
-
-	if (uci_get_opt("xboxd", "settings", "xdk_mode", v, sizeof(v)) ||
-	    (strcmp(v, "0") && strcmp(v, "1")))
-		die("error reading user settings from uci");
-	xb.xdk_mode = v[0] == '1';
-}
-
 void status_apply_event(const struct wpa_event *ev)
 {
 	struct adapter_status *st = &xb.st;
