@@ -8017,8 +8017,9 @@
 				)
 			)
 		)
-		(property "Value" "ETH_LED"
+		(property "Value" "LED"
 			(at 142.5575 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8071,6 +8072,49 @@
 				)
 			)
 		)
+		(property "Function" "ETH_LED"
+			(at 142.5575 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Inolux"
+			(at 140.97 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "IN-S126AT5UW"
+			(at 140.97 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/inolux/IN-S126AT5UW/7604902"
+			(at 140.97 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4e86f005-d6be-44f4-8fe3-b7c9201abe31")
 		)
@@ -8109,7 +8153,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF X7R 1206"
+		(property "Value" "100nF"
 			(at 182.88 45.7199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8143,6 +8187,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 179.07 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Johanson Dielectrics"
+			(at 179.07 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AMDD251W104K1GF002E"
+			(at 179.07 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/johanson-dielectrics-inc/AMDD251W104K1GF002E/25580389"
 			(at 179.07 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8191,7 +8268,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M 1206"
+		(property "Value" "1M"
 			(at 86.36 160.0199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8235,6 +8312,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 83.82 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1206FR-071ML"
+			(at 83.82 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/yageo/RC1206FR-071ML/728388"
+			(at 83.82 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c2fcf4de-8618-4850-8f8e-9f89c4a2dc97")
 		)
@@ -8262,7 +8372,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "26304b43-634e-4765-a849-735cc8878600")
-		(property "Reference" "JW1"
+		(property "Reference" "J4"
 			(at 92.71 45.7199 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8273,8 +8383,9 @@
 				(justify left)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "XBOX_MAGJACK"
 			(at 102.87 45.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8355,7 +8466,7 @@
 		(instances
 			(project "qsb"
 				(path "/e1e8bb47-14ee-47f7-9b28-bd7a37e457c1"
-					(reference "JW1")
+					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -8383,7 +8494,7 @@
 				)
 			)
 		)
-		(property "Value" "F1C2-040403W-6R8M"
+		(property "Value" "6.8uH"
 			(at 80.01 152.4 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8417,6 +8528,39 @@
 		)
 		(property "Description" "Inductor"
 			(at 80.01 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Signal Transformer"
+			(at 80.01 154.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "F1C2-040403W-6R8M"
+			(at 80.01 154.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/signal-transformer/F1C2-040403W-6R8M/26264389"
+			(at 80.01 154.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8657,7 +8801,7 @@
 				)
 			)
 		)
-		(property "Value" "10k 1206"
+		(property "Value" "10k"
 			(at 128.27 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8691,6 +8835,39 @@
 		)
 		(property "Description" "Resistor"
 			(at 128.27 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 128.27 115.57 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1206JR-1310KL"
+			(at 128.27 115.57 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/yageo/RC1206JR-1310KL/14286743"
+			(at 128.27 115.57 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8883,7 +9060,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4e4edcd3-f5ed-4394-9c48-47df378e68a6")
-		(property "Reference" "TR1"
+		(property "Reference" "T1"
 			(at 50.8 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8936,6 +9113,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Amphenol ICC"
+			(at 50.8 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GMG116S1603R"
+			(at 50.8 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/amphenol-cs-commercial-products/GMG116S1603R/25672523"
+			(at 50.8 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "17f75214-319d-4c50-9366-9f5fe5ad1b9d")
 		)
@@ -8975,7 +9185,7 @@
 		(instances
 			(project "qsb"
 				(path "/e1e8bb47-14ee-47f7-9b28-bd7a37e457c1"
-					(reference "TR1")
+					(reference "T1")
 					(unit 1)
 				)
 			)
@@ -9003,8 +9213,9 @@
 				)
 			)
 		)
-		(property "Value" "XBOX_LINK_LED"
+		(property "Value" "LED"
 			(at 139.3825 80.01 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9047,6 +9258,49 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 140.97 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "XBOX_LINK_LED"
+			(at 139.3825 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Inolux"
+			(at 140.97 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "IN-S126AT5UW"
+			(at 140.97 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/inolux/IN-S126AT5UW/7604902"
 			(at 140.97 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9250,7 +9504,7 @@
 				)
 			)
 		)
-		(property "Value" "10k 1206"
+		(property "Value" "10k"
 			(at 128.27 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9293,6 +9547,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 128.27 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1206JR-1310KL"
+			(at 128.27 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/yageo/RC1206JR-1310KL/14286743"
+			(at 128.27 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "15c5e5fa-e195-47c2-b346-846b14ad773a")
 		)
@@ -9317,7 +9604,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "842e619f-947c-4a8e-b3e5-84490c7ed060")
 		(property "Reference" "J2"
@@ -9484,7 +9771,29 @@
 				)
 			)
 		)
-		(property "Manufacturer" "HI-LINK(海凌科)"
+		(property "Manufacturer" "Hi-Link"
+			(at 233.68 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "HLK-7628N"
+			(at 233.68 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AliExpress" "https://www.aliexpress.com/item/1005008270802190.html"
 			(at 233.68 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -9781,8 +10090,9 @@
 				)
 			)
 		)
-		(property "Value" "WIFI_LED"
+		(property "Value" "LED"
 			(at 142.5575 112.3581 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9825,6 +10135,49 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 140.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "WIFI_LED"
+			(at 142.5575 112.3581 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Inolux"
+			(at 140.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "IN-S126AT5UW"
+			(at 140.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/inolux/IN-S126AT5UW/7604902"
 			(at 140.97 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -10029,7 +10382,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF X7R 1206"
+		(property "Value" "1uF"
 			(at 161.29 45.7199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10063,6 +10416,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 157.48 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Walsin Technology"
+			(at 157.48 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206B105K250CT"
+			(at 157.48 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/walsin-technology-corporation/1206B105K250CT/15986617"
 			(at 157.48 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -10189,7 +10575,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100UF 6.3V"
+		(property "Value" "100uF"
 			(at 132.08 162.9409 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10223,6 +10609,39 @@
 			)
 		)
 		(property "Description" "F930J107KAA 100 µF Molded Tantalum Capacitors 6.3 V 1206 (3216 Metric) 2Ohm @ 100kHz"
+			(at 128.27 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 128.27 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "F930J107KAA"
+			(at 128.27 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/kyocera-avx/F930J107KAA/4005275"
 			(at 128.27 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -10426,7 +10845,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "CL31B106KLHNNNE"
+		(property "Value" "10uF"
 			(at 11.938 145.796 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10481,8 +10900,30 @@
 				)
 			)
 		)
-		(property "Manufacturer" "SAMSUNG(三星)"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 109.22 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B106KLHNNNE"
+			(at 109.22 43.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/samsung-electro-mechanics/CL31B106KLHNNNE/3888761"
+			(at 109.22 43.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10661,7 +11102,29 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI(德州仪器)"
+		(property "Manufacturer" "Texas Instruments"
+			(at 55.88 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS62111RSAR"
+			(at 55.88 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/texas-instruments/TPS62111RSAR/1672301"
 			(at 55.88 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -10832,7 +11295,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF X7R 1206"
+		(property "Value" "1uF"
 			(at 16.002 167.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10866,6 +11329,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 33.02 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Walsin Technology"
+			(at 33.02 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206B105K250CT"
+			(at 33.02 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/walsin-technology-corporation/1206B105K250CT/15986617"
 			(at 33.02 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -10914,7 +11410,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "C1206C226K8RACTU"
+		(property "Value" "22uF"
 			(at 105.41 163.8299 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10936,7 +11432,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "None"
+		(property "Datasheet" ""
 			(at 101.473 164.846 0)
 			(hide yes)
 			(show_name no)
@@ -10969,8 +11465,30 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KEMET(基美)"
+		(property "Manufacturer" "KEMET"
 			(at 101.6 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C1206C226K8RACTU"
+			(at 101.6 162.56 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/kemet/C1206C226K8RACTU/5267610"
+			(at 101.6 162.56 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11173,8 +11691,9 @@
 				)
 			)
 		)
-		(property "Value" "XBOX_ACT_LED"
+		(property "Value" "LED"
 			(at 139.3825 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11227,6 +11746,49 @@
 				)
 			)
 		)
+		(property "Function" "XBOX_ACT_LED"
+			(at 139.3825 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Inolux"
+			(at 140.97 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "IN-S126AT5UW"
+			(at 140.97 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/inolux/IN-S126AT5UW/7604902"
+			(at 140.97 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "51064740-de71-457d-a774-ea8fb1bd05b9")
 		)
@@ -11251,7 +11813,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d893fc3a-d3c3-4de2-8c8f-ace7e10e7cc3")
 		(property "Reference" "J3"

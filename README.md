@@ -51,6 +51,10 @@ project and sees room for improvement, pure vibe PRs are not welcome. This is a 
 
 The daemon was originally written in Rust by hand; the C version was ported from it by an LLM, to cut build times and binary size. The hand-written Rust version remains on the `master` branch.
 
+The boot time and power consumption work on the C branch was also done by an LLM, directed by me and tested on the hardware. That covers the OpenWrt and U-Boot changes in `downstream.patch` (init order, RNG seeding, trimmed U-Boot, kernel size read from the image header, LZ4 rootfs, dropping unneeded services and drivers), precompiling the ucode scripts at image build time, remembering the infrastructure channel between boots, and reducing the daemon's idle polling. Together these took the time from power-on to WiFi link from ~22.7 s to ~12.4 s, and idle CPU usage from ~6% to ~2%.
+
+The circuit and PCB layout are my own. Before publishing, an LLM cleaned up the KiCad project's metadata: standard reference designators, plain component values, and manufacturer, part number and DigiKey fields on each part. The connectivity was checked to be identical before and after.
+
 # Assembly
 
 The PCB was designed with hand assembly in mind, but there are a few hard-to-reach spots, so I recommend soldering the router module first.
@@ -89,6 +93,7 @@ ordering, these parts were in stock, cheap, or picked based on some kind of bias
 If LCSC is still an option for you, you can build this a lot cheaper — but since we got
 cucktaxed by our almighty EU aristocrats, that isn't an option for me.
 All components are 1206 unless obviously not.
+The same manufacturers, part numbers and DigiKey links are also stored in the schematic's `Manufacturer`, `MPN` and `DigiKey` fields.
 
 - C1: 22 µF ceramic, X7R, 10V (at least 6.3V); [KEMET C1206C226K8RACTU](https://www.digikey.hu/en/products/detail/kemet/C1206C226K8RACTU/5267610)
 - C2: 10 µF ceramic, X7R, 35V (at least 25V); [Samsung Electro-Mechanics CL31B106KLHNNNE](https://www.digikey.hu/en/products/detail/samsung-electro-mechanics/CL31B106KLHNNNE/3888761)
@@ -99,7 +104,7 @@ All components are 1206 unless obviously not.
 - L1: 6.8 µH inductor — height matters; [Signal Transformer F1C2-040403W-6R8M](https://www.digikey.hu/en/products/detail/signal-transformer/F1C2-040403W-6R8M/26264389)
 - R1: 1 MΩ 1% 1/4W thick film; [YAGEO RC1206FR-071ML](https://www.digikey.hu/en/products/detail/yageo/RC1206FR-071ML/728388)
 - R2, R3: 10 kΩ 5% 1/4W thick film (go lower for brighter indicators); [YAGEO RC1206JR-1310KL](https://www.digikey.hu/en/products/detail/yageo/RC1206JR-1310KL/14286743)
-- TR1: Ethernet transformer — height matters; [Amphenol ICC GMG116S1603R](https://www.digikey.hu/en/products/detail/amphenol-cs-commercial-products/GMG116S1603R/25672523)
+- T1: Ethernet transformer — height matters; [Amphenol ICC GMG116S1603R](https://www.digikey.hu/en/products/detail/amphenol-cs-commercial-products/GMG116S1603R/25672523)
 - U1: [HiLink HLK-7628N](https://www.aliexpress.com/item/1005008270802190.html) ([alternative](https://www.seeedstudio.com/SMD-WIFI-Module-56P-18-35-2-2-8mm-p-5547.html))
 - U2: 3.3V buck converter; [Texas Instruments TPS62111RSAR](https://www.digikey.hu/en/products/detail/texas-instruments/TPS62111RSAR/1672301)
   

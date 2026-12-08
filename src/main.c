@@ -240,6 +240,7 @@ int main(void)
 	status_init();
 	settings_load();
 	ub_subscribe_wpa();
+	scan_list_load();
 	status_update();
 	load_config();
 

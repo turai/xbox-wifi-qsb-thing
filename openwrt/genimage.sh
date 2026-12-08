@@ -2,15 +2,24 @@
 
 set -e
 
-OPENWRT_TAG="v25.12.6"
+OPENWRT_TAG="25.12.6"
 INCREMENTAL="${1:-0}"
 PREBUILT="${2:-0}"
 BOARD="${3:-fakemn}"
 
 apt update
-DEBIAN_FRONTEND=noninteractive apt -y install gawk bzip2 make gcc g++ python3 libncurses-dev file git wget unzip rsync curl zlib1g-dev xz-utils libclang1-21 python3-setuptools swig srecord
+DEBIAN_FRONTEND=noninteractive apt -y install gawk bzip2 make gcc g++ python3 libncurses-dev file git wget unzip rsync curl zlib1g-dev xz-utils zstd libclang1-21 python3-setuptools swig srecord
 if [ "$INCREMENTAL" -eq 0 ]; then
-    git clone -b "$OPENWRT_TAG" --single-branch https://github.com/openwrt/openwrt /openwrt
+    git clone -b "v$OPENWRT_TAG" --single-branch https://github.com/openwrt/openwrt /openwrt
+    if [ "$BOARD" = "fakemn" ]; then
+        TOOLCHAIN_ARCHIVE="openwrt-toolchain-${OPENWRT_TAG}-ramips-mt76x8_gcc-14.3.0_musl.Linux-x86_64.tar.zst"
+        if [ ! -f "/dist/${TOOLCHAIN_ARCHIVE}" ]; then
+            wget -O "/dist/${TOOLCHAIN_ARCHIVE}.part" "https://downloads.openwrt.org/releases/${OPENWRT_TAG}/targets/ramips/mt76x8/${TOOLCHAIN_ARCHIVE}"
+            mv "/dist/${TOOLCHAIN_ARCHIVE}.part" "/dist/${TOOLCHAIN_ARCHIVE}"
+        fi
+        mkdir -p /openwrt/ext-toolchain
+        tar --zstd -xf "/dist/${TOOLCHAIN_ARCHIVE}" -C /openwrt/ext-toolchain --strip-components=2
+    fi
 fi
 cd /openwrt
 FEED_PKGS="xboxd"
@@ -34,7 +43,7 @@ if [ "$PREBUILT" -eq 0 ]; then
     find bin/targets -name "*squashfs-sysupgrade*.bin" -exec cp {} /dist/ \;
     find bin/targets -name "*u-boot-with-spl*.bin" -exec cp {} /dist/ \;
 fi
-if [ "$BOARD" != "1043ndv4" ]; then
+if [ "$BOARD" == "fakemn" ]; then
     read -r -a MAC_BYTES <<< "$(od -An -tx1 -j 0x40004 -N 6 /src/factory.bin)"
     if [ "${#MAC_BYTES[@]}" -ne 6 ]; then
         echo "error reading mac address from factory.bin"

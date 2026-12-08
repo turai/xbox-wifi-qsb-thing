@@ -175,6 +175,8 @@ struct xboxd {
 	struct adapter_status st;
 	int fw_fd;
 	uint8_t fw_sha1[20];
+	uint16_t scan_freq;
+	uint64_t unlinked_since;
 };
 
 extern struct xboxd xb;
@@ -242,6 +244,7 @@ void xpp_send(const struct xpp_req *req, uint8_t type, const uint8_t *payload, s
 
 void status_init(void);
 void status_update(void);
+void scan_list_load(void);
 void status_apply_event(const struct wpa_event *ev);
 uint8_t regulatory_domain(const char *country);
 uint8_t adhoc_channel(const char *country);

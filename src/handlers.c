@@ -770,6 +770,10 @@ static uint8_t connect_infra(const struct connect_req *c, uint64_t deadline)
 		goto out;
 	}
 
+	if (changed) {
+		uci_delete("wireless", RADIO, "scan_list");
+		xb.scan_freq = 0;
+	}
 	uci_commit("wireless");
 	wpa_events_clear();
 	restart_wireless();

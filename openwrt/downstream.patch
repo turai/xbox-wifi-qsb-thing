@@ -202,13 +202,13 @@ index c00ce47708..34c8ccb0c7 100644
  	mt7629_rfb \
 diff --git a/package/boot/uboot-mediatek/patches/504-add-hlk-7628an.patch b/package/boot/uboot-mediatek/patches/504-add-hlk-7628an.patch
 new file mode 100644
-index 0000000000..830506f9ef
+index 0000000000..9abe2ea3aa
 --- /dev/null
 +++ b/package/boot/uboot-mediatek/patches/504-add-hlk-7628an.patch
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,85 @@
 +--- /dev/null	2026-10-21 06:44:51.525144890 +0000
 ++++ b/configs/mt7628_hlk_defconfig	2026-10-21 16:08:00.000000000 +0000
-+@@ -0,0 +1,54 @@
++@@ -0,0 +1,82 @@
 ++CONFIG_MIPS=y
 ++CONFIG_SKIP_LOWLEVEL_INIT=y
 ++CONFIG_SYS_MALLOC_LEN=0x100000
@@ -233,11 +233,10 @@ index 0000000000..830506f9ef
 ++CONFIG_MIPS_CACHE_DISABLE=y
 ++CONFIG_RESTORE_EXCEPTION_VECTOR_BASE=y
 ++CONFIG_MIPS_BOOT_FDT=y
-++CONFIG_FIT=y
 ++CONFIG_BOOTDELAY=-2
 ++# CONFIG_ARCH_FIXUP_FDT_MEMORY is not set
 ++CONFIG_USE_BOOTCOMMAND=y
-++CONFIG_BOOTCOMMAND="setenv verify n; sf probe; sf read 0x81000000 0x50000 0x233000; bootm 0x81000000"
+++CONFIG_BOOTCOMMAND="setenv verify n; sf probe; sf read 0x81000000 0x50000 0x40; setexpr.b a *0x8100000c; setexpr.b b *0x8100000d; setexpr.b c *0x8100000e; setexpr.b d *0x8100000f; setexpr a ${a} * 1000000; setexpr b ${b} * 10000; setexpr c ${c} * 100; setexpr s ${a} + ${b}; setexpr s ${s} + ${c}; setexpr s ${s} + ${d}; setexpr s ${s} + 40; sf read 0x81000000 0x50000 ${s}; bootm 0x81000000"
 ++CONFIG_SYS_CONSOLE_INFO_QUIET=y
 ++CONFIG_SYS_MALLOC_BOOTPARAMS=y
 ++CONFIG_SPL_MAX_SIZE=0x10000
@@ -247,9 +246,7 @@ index 0000000000..830506f9ef
 ++# CONFIG_CMD_XIMG is not set
 ++# CONFIG_CMD_CRC32 is not set
 ++# CONFIG_CMD_DM is not set
-++CONFIG_CMD_GPIO=y
 ++# CONFIG_CMD_LOADS is not set
-++CONFIG_CMD_SPI=y
 ++CONFIG_ENV_RELOC_GD_ENV_ADDR=y
 ++CONFIG_NET=y
 ++CONFIG_MT7628_ETH=y
@@ -261,6 +258,37 @@ index 0000000000..830506f9ef
 ++CONFIG_MT7621_SPI=y
 ++CONFIG_LZMA=y
 ++CONFIG_SPL_LZMA=y
+++CONFIG_HUSH_PARSER=y
+++# CONFIG_FIT is not set
+++# CONFIG_DISPLAY_CPUINFO is not set
+++# CONFIG_DISPLAY_BOARDINFO is not set
+++# CONFIG_CMD_BDI is not set
+++# CONFIG_CMD_CONSOLE is not set
+++# CONFIG_CMD_HELP is not set
+++# CONFIG_CMD_BOOTD is not set
+++# CONFIG_BOOTM_NETBSD is not set
+++# CONFIG_CMD_FDT is not set
+++# CONFIG_CMD_GO is not set
+++# CONFIG_CMD_IMI is not set
+++# CONFIG_CMD_EXPORTENV is not set
+++# CONFIG_CMD_IMPORTENV is not set
+++# CONFIG_CMD_EDITENV is not set
+++# CONFIG_CMD_SAVEENV is not set
+++# CONFIG_CMD_ENV_EXISTS is not set
+++# CONFIG_CMD_ENV_READMEM is not set
+++# CONFIG_CMD_MEMORY is not set
+++# CONFIG_CMD_RANDOM is not set
+++# CONFIG_CMD_GPIO is not set
+++# CONFIG_CMD_LOADB is not set
+++# CONFIG_CMD_PINMUX is not set
+++# CONFIG_CMD_SPI is not set
+++# CONFIG_CMD_ITEST is not set
+++# CONFIG_CMD_SOURCE is not set
+++# CONFIG_CMD_ECHO is not set
+++# CONFIG_CMD_NET is not set
+++# CONFIG_CMD_SLEEP is not set
+++# CONFIG_PARTITIONS is not set
+++# CONFIG_GZIP is not set
 ++# CONFIG_TOOLS_LIBCRYPTO is not set
 ++# CONFIG_TOOLS_KWBIMAGE is not set
 diff --git a/package/network/config/netifd/files/etc/init.d/packet_steering b/package/network/config/netifd/files/etc/init.d/packet_steering
@@ -335,7 +363,7 @@ index 34d68ff9b1..ec6f44936a 100644
  			reg = <1>;
  			#trigger-source-cells = <0>;
 diff --git a/target/linux/ramips/dts/mt7628an_hilink_hlk-7628n.dts b/target/linux/ramips/dts/mt7628an_hilink_hlk-7628n.dts
-index c84e820b80..8500d2c072 100644
+index c84e820b80..db30cb5e8c 100644
 --- a/target/linux/ramips/dts/mt7628an_hilink_hlk-7628n.dts
 +++ b/target/linux/ramips/dts/mt7628an_hilink_hlk-7628n.dts
 @@ -10,37 +10,35 @@
@@ -417,7 +445,7 @@ index c84e820b80..8500d2c072 100644
  				compatible = "denx,uimage";
  				label = "firmware";
 -				reg = <0x50000 0x1fb0000>;
-+				reg = <0x50000 0x5b0000>;
++				reg = <0x50000 0x7b0000>;
  			};
  		};
  	};
@@ -436,7 +464,7 @@ index 8e4c85ef62..d86d3f1a15 100644
  hilink,hlk-7688a)
  	ucidef_set_led_wlan "wlan" "WLAN" "green:wlan" "phy0tpt"
 diff --git a/target/linux/ramips/mt76x8/config-6.12 b/target/linux/ramips/mt76x8/config-6.12
-index b3014c0065..49f1c8494b 100644
+index b3014c0065..4dba787132 100644
 --- a/target/linux/ramips/mt76x8/config-6.12
 +++ b/target/linux/ramips/mt76x8/config-6.12
 @@ -81,7 +81,7 @@ CONFIG_GPIO_CDEV=y
@@ -457,7 +485,15 @@ index b3014c0065..49f1c8494b 100644
  CONFIG_INITRAMFS_SOURCE=""
  CONFIG_IRQCHIP=y
  CONFIG_IRQ_DOMAIN=y
-@@ -119,15 +119,15 @@ CONFIG_MMU_LAZY_TLB_REFCOUNT=y
+@@ -99,6 +99,7 @@ CONFIG_IRQ_MIPS_CPU=y
+ CONFIG_IRQ_WORK=y
+ CONFIG_LIBFDT=y
+ CONFIG_LOCK_DEBUGGING_SUPPORT=y
++CONFIG_LZ4_DECOMPRESS=y
+ CONFIG_MDIO_BUS=y
+ CONFIG_MDIO_DEVICE=y
+ CONFIG_MDIO_DEVRES=y
+@@ -119,15 +120,15 @@ CONFIG_MMU_LAZY_TLB_REFCOUNT=y
  CONFIG_MODULES_USE_ELF_REL=y
  CONFIG_MT7621_WDT=y
  # CONFIG_MTD_CFI_INTELEXT is not set
@@ -478,7 +514,7 @@ index b3014c0065..49f1c8494b 100644
  CONFIG_NEED_DMA_MAP_STATE=y
  CONFIG_NEED_PER_CPU_KM=y
  CONFIG_NET_EGRESS=y
-@@ -136,7 +136,7 @@ CONFIG_NET_RALINK_ESW_RT3050=y
+@@ -136,7 +137,7 @@ CONFIG_NET_RALINK_ESW_RT3050=y
  # CONFIG_NET_RALINK_MT7620 is not set
  CONFIG_NET_RALINK_RT3050=y
  CONFIG_NET_RALINK_SOC=y
@@ -487,7 +523,7 @@ index b3014c0065..49f1c8494b 100644
  # CONFIG_NET_SWITCHDEV is not set
  # CONFIG_NET_VENDOR_MEDIATEK is not set
  CONFIG_NET_VENDOR_RALINK=y
-@@ -163,7 +163,7 @@ CONFIG_PGTABLE_LEVELS=2
+@@ -163,7 +164,7 @@ CONFIG_PGTABLE_LEVELS=2
  CONFIG_PHYLIB=y
  CONFIG_PHYLIB_LEDS=y
  # CONFIG_PHY_MT7621_PCI is not set
@@ -496,7 +532,7 @@ index b3014c0065..49f1c8494b 100644
  CONFIG_PINCTRL=y
  # CONFIG_PINCTRL_AW9523 is not set
  # CONFIG_PINCTRL_MT7620 is not set
-@@ -184,8 +184,8 @@ CONFIG_RESET_CONTROLLER=y
+@@ -184,8 +185,8 @@ CONFIG_RESET_CONTROLLER=y
  CONFIG_RTC_CLASS=y
  CONFIG_RTC_I2C_AND_SPI=y
  CONFIG_RTC_MC146818_LIB=y
@@ -507,12 +543,11 @@ index b3014c0065..49f1c8494b 100644
  CONFIG_SERIAL_MCTRL_GPIO=y
  CONFIG_SERIAL_OF_PLATFORM=y
  CONFIG_SOC_BUS=y
-@@ -202,6 +202,8 @@ CONFIG_SPI_MT7621=y
+@@ -202,6 +203,7 @@ CONFIG_SPI_MT7621=y
  # CONFIG_SQUASHFS_COMPILE_DECOMP_MULTI_PERCPU is not set
  CONFIG_SQUASHFS_COMPILE_DECOMP_SINGLE=y
  CONFIG_SQUASHFS_DECOMP_SINGLE=y
-+# CONFIG_SQUASHFS_XZ is not set
-+CONFIG_SQUASHFS_ZSTD=y
++CONFIG_SQUASHFS_LZ4=y
  CONFIG_SWCONFIG=y
  CONFIG_SWCONFIG_LEDS=y
  CONFIG_SWPHY=y
@@ -525,3 +560,302 @@ index b3014c0065..49f1c8494b 100644
  CONFIG_USE_OF=y
  CONFIG_WATCHDOG_CORE=y
  CONFIG_ZBOOT_LOAD_ADDRESS=0x0
+diff --git a/package/base-files/files/etc/init.d/seedrng b/package/base-files/files/etc/init.d/seedrng
+new file mode 100755
+index 0000000000..c99af0a756
+--- /dev/null
++++ b/package/base-files/files/etc/init.d/seedrng
+@@ -0,0 +1,14 @@
++#!/bin/sh /etc/rc.common
++
++START=99
++STOP=89
++
++start() {
++	command -v seedrng >/dev/null || return
++	mkdir -p /etc/seedrng
++	seedrng -d /etc/seedrng >/dev/null
++}
++
++stop() {
++	start
++}
+diff --git a/package/base-files/files/etc/init.d/system b/package/base-files/files/etc/init.d/system
+index cff2d87072..13ff8363aa 100755
+--- a/package/base-files/files/etc/init.d/system
++++ b/package/base-files/files/etc/init.d/system
+@@ -1,7 +1,7 @@
+ #!/bin/sh /etc/rc.common
+ # Copyright (C) 2014 OpenWrt.org
+ 
+-START=10
++START=11
+ USE_PROCD=1
+ 
+ validate_system_section() {
+diff --git a/package/base-files/files/lib/preinit/81_seedrng b/package/base-files/files/lib/preinit/81_seedrng
+new file mode 100644
+index 0000000000..cb8c1d3947
+--- /dev/null
++++ b/package/base-files/files/lib/preinit/81_seedrng
+@@ -0,0 +1,7 @@
++seedrng_preinit() {
++	command -v seedrng >/dev/null || return
++	mkdir -p /etc/seedrng
++	seedrng -d /etc/seedrng >/dev/null
++}
++
++boot_hook_add preinit_main seedrng_preinit
+diff --git a/package/network/config/netifd/files/etc/init.d/network b/package/network/config/netifd/files/etc/init.d/network
+index b8b2a219b1..d161a6c450 100755
+--- a/package/network/config/netifd/files/etc/init.d/network
++++ b/package/network/config/netifd/files/etc/init.d/network
+@@ -1,6 +1,6 @@
+ #!/bin/sh /etc/rc.common
+ 
+-START=20
++START=10
+ STOP=90
+ 
+ USE_PROCD=1
+diff --git a/package/network/services/hostapd/files/wpad.init b/package/network/services/hostapd/files/wpad.init
+index 65d46df982..f957fc79eb 100644
+--- a/package/network/services/hostapd/files/wpad.init
++++ b/package/network/services/hostapd/files/wpad.init
+@@ -1,6 +1,6 @@
+ #!/bin/sh /etc/rc.common
+ 
+-START=19
++START=10
+ STOP=21
+ 
+ USE_PROCD=1
+diff --git a/package/base-files/files/etc/init.d/boot b/package/base-files/files/etc/init.d/boot
+index 174fead3ec..c3898b1b40 100755
+--- a/package/base-files/files/etc/init.d/boot
++++ b/package/base-files/files/etc/init.d/boot
+@@ -45,7 +45,7 @@ boot() {
+ 
+ 	# update wifi config before additional ieee80211 hotplug events
+ 	# get executed because of '/sbin/kmodloader' kmod loading.
+-	[ -f /etc/board.json ] && /sbin/wifi config
++	[ -f /etc/board.json ] && { grep -qs "^config wifi-device" /etc/config/wireless || /sbin/wifi config; }
+ 
+ 	/sbin/kmodloader
+ 
+diff --git a/package/base-files/files/etc/init.d/gpio_switch b/package/base-files/files/etc/init.d/gpio_switch
+deleted file mode 100755
+index 24d790b065..0000000000
+--- a/package/base-files/files/etc/init.d/gpio_switch
++++ /dev/null
+@@ -1,66 +0,0 @@
+-#!/bin/sh /etc/rc.common
+-# Copyright (C) 2015 OpenWrt.org
+-
+-START=94
+-STOP=10
+-USE_PROCD=1
+-
+-
+-load_gpio_switch()
+-{
+-	local name
+-	local gpio_pin
+-	local value
+-
+-	config_get gpio_pin "$1" gpio_pin
+-	config_get name "$1" name
+-	config_get value "$1" value 0
+-
+-	[ -z "$gpio_pin" ] && {
+-		echo >&2 "Skipping gpio_switch '$name' due to missing gpio_pin"
+-		return 1
+-	}
+-
+-	local gpio_path
+-	if [ -n "$(echo "$gpio_pin" | grep -E "^[0-9]+$")" ]; then
+-		gpio_path="/sys/class/gpio/gpio${gpio_pin}"
+-
+-		# export GPIO pin for access
+-		[ -d "$gpio_path" ] || {
+-			echo "$gpio_pin" >/sys/class/gpio/export
+-			# we need to wait a bit until the GPIO appears
+-			[ -d "$gpio_path" ] || sleep 1
+-		}
+-
+-		# direction attribute only exists if the kernel supports changing the
+-		# direction of a GPIO
+-		if [ -e "${gpio_path}/direction" ]; then
+-			# set the pin to output with high or low pin value
+-			{ [ "$value" = "0" ] && echo "low" || echo "high"; } \
+-				>"$gpio_path/direction"
+-		else
+-			{ [ "$value" = "0" ] && echo "0" || echo "1"; } \
+-				>"$gpio_path/value"
+-		fi
+-	else
+-		gpio_path="/sys/class/gpio/${gpio_pin}"
+-
+-		[ -d "$gpio_path" ] && {
+-			{ [ "$value" = "0" ] && echo "0" || echo "1"; } \
+-				>"$gpio_path/value"
+-		}
+-	fi
+-}
+-
+-service_triggers()
+-{
+-	procd_add_reload_trigger "system"
+-}
+-
+-start_service()
+-{
+-	[ -e /sys/class/gpio/ ] && {
+-		config_load system
+-		config_foreach load_gpio_switch gpio_switch
+-	}
+-}
+diff --git a/package/kernel/linux/modules/crypto.mk b/package/kernel/linux/modules/crypto.mk
+index 869601eb70..fa5a593732 100644
+--- a/package/kernel/linux/modules/crypto.mk
++++ b/package/kernel/linux/modules/crypto.mk
+@@ -924,7 +924,7 @@ define KernelPackage/crypto-rng
+ 	$(LINUX_DIR)/crypto/drbg.ko \
+ 	$(LINUX_DIR)/crypto/jitterentropy_rng.ko \
+ 	$(LINUX_DIR)/crypto/rng.ko
+-  AUTOLOAD:=$(call AutoLoad,09,drbg jitterentropy_rng rng)
++  AUTOLOAD:=$(call AutoLoad,09,drbg rng)
+   $(call AddDepends/crypto)
+ endef
+ 
+diff --git a/target/linux/ramips/mt76x8/base-files/etc/init.d/bootcount b/target/linux/ramips/mt76x8/base-files/etc/init.d/bootcount
+deleted file mode 100755
+index 069b481bb9..0000000000
+--- a/target/linux/ramips/mt76x8/base-files/etc/init.d/bootcount
++++ /dev/null
+@@ -1,17 +0,0 @@
+-#!/bin/sh /etc/rc.common
+-
+-START=99
+-
+-boot() {
+-	case $(board_name) in
+-	alfa-network,awusfree1)
+-		[ -n "$(fw_printenv bootcount bootchanged 2>/dev/null)" ] &&\
+-			echo -e "bootcount\nbootchanged\n" | /usr/sbin/fw_setenv -s -
+-		;;
+-	xiaomi,mi-router-4c|\
+-	xiaomi,miwifi-3a|\
+-	xiaomi,miwifi-nano)
+-		fw_setenv flag_boot_success 1
+-		;;
+-	esac
+-}
+diff --git a/target/linux/ramips/image/mt76x8.mk b/target/linux/ramips/image/mt76x8.mk
+index a079a216a8..46e0d21bf8 100644
+--- a/target/linux/ramips/image/mt76x8.mk
++++ b/target/linux/ramips/image/mt76x8.mk
+@@ -349,7 +349,7 @@ endef
+ TARGET_DEVICES += hak5_wifi-pineapple-mk7
+ 
+ define Device/hilink_hlk-7628n
+-  IMAGE_SIZE := 32448k
++  IMAGE_SIZE := 7360k
+   DEVICE_VENDOR := HILINK
+   DEVICE_MODEL := HLK-7628N
+ endef
+diff --git a/package/network/services/hostapd/Makefile b/package/network/services/hostapd/Makefile
+index 8152497feb..5d948c17fa 100644
+--- a/package/network/services/hostapd/Makefile
++++ b/package/network/services/hostapd/Makefile
+@@ -488,6 +488,13 @@ $(call Package/wpa-supplicant-mesh/Default,$(1))
+   DEPENDS+=+PACKAGE_wpa-supplicant-mesh-mbedtls:libmbedtls
+ endef
+ 
++define Package/wpa-supplicant-basic-mbedtls
++$(call Package/wpa-supplicant/Default,$(1))
++  TITLE+= (mbedTLS, 11r, 11w, SAE)
++  VARIANT:=supplicant-basic-mbedtls
++  DEPENDS+=+PACKAGE_wpa-supplicant-basic-mbedtls:libmbedtls
++endef
++
+ define Package/wpa-supplicant-basic
+ $(call Package/wpa-supplicant/Default,$(1))
+   TITLE+= (11r, 11w)
+@@ -784,6 +791,7 @@ define Package/wpa-supplicant/install
+ 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/wpa_supplicant/wpa_supplicant $(1)/usr/sbin/
+ endef
+ Package/wpa-supplicant-basic/install = $(Package/wpa-supplicant/install)
++Package/wpa-supplicant-basic-mbedtls/install = $(Package/wpa-supplicant/install)
+ Package/wpa-supplicant-mini/install = $(Package/wpa-supplicant/install)
+ Package/wpa-supplicant-p2p/install = $(Package/wpa-supplicant/install)
+ Package/wpa-supplicant-openssl/install = $(Package/wpa-supplicant/install)
+@@ -857,6 +865,7 @@ $(eval $(call BuildPackage,wpa-supplicant-mesh-openssl))
+ $(eval $(call BuildPackage,wpa-supplicant-mesh-wolfssl))
+ $(eval $(call BuildPackage,wpa-supplicant-mesh-mbedtls))
+ $(eval $(call BuildPackage,wpa-supplicant-basic))
++$(eval $(call BuildPackage,wpa-supplicant-basic-mbedtls))
+ $(eval $(call BuildPackage,wpa-supplicant-mini))
+ $(eval $(call BuildPackage,wpa-supplicant-p2p))
+ $(eval $(call BuildPackage,wpa-supplicant-openssl))
+diff --git a/package/network/config/wifi-scripts/files/etc/hotplug.d/ieee80211/10-wifi-detect b/package/network/config/wifi-scripts/files/etc/hotplug.d/ieee80211/10-wifi-detect
+index a9d5f701bb..36dd307291 100644
+--- a/package/network/config/wifi-scripts/files/etc/hotplug.d/ieee80211/10-wifi-detect
++++ b/package/network/config/wifi-scripts/files/etc/hotplug.d/ieee80211/10-wifi-detect
+@@ -1,6 +1,6 @@
+ #!/bin/sh
+ 
+ [ "${ACTION}" = "add" ] && [ -f /etc/board.json ] && {
+-	/sbin/wifi config
++	grep -qs "^config wifi-device" /etc/config/wireless || /sbin/wifi config
+ 	ubus call network.wireless retry
+ }
+diff --git a/include/image.mk b/include/image.mk
+index 7888dfba42..1d0d1cac87 100644
+--- a/include/image.mk
++++ b/include/image.mk
+@@ -99,6 +99,9 @@ ifeq ($(CONFIG_SQUASHFS_XZ),y)
+   endif
+   SQUASHFSCOMP := xz $(LZMA_XZ_OPTIONS) $(BCJ_FILTER)
+ endif
++ifeq ($(CONFIG_TARGET_ramips_mt76x8),y)
++  SQUASHFSCOMP := lz4 -Xhc
++endif
+ 
+ JFFS2_BLOCKSIZE ?= 64k 128k
+ 
+diff --git a/tools/Makefile b/tools/Makefile
+index 79d3954fef..fed84a41e6 100644
+--- a/tools/Makefile
++++ b/tools/Makefile
+@@ -75,7 +75,7 @@ tools-$(if $(CONFIG_BUILD_ALL_HOST_TOOLS),y) += liblzo
+ tools-$(if $(CONFIG_BUILD_ALL_HOST_TOOLS)$(BUILD_B43_TOOLS),y) += b43-tools
+ tools-$(if $(CONFIG_BUILD_ALL_HOST_TOOLS)$(BUILD_BZIP2_TOOLS),y) += bzip2
+ tools-$(if $(CONFIG_BUILD_ALL_HOST_TOOLS)$(BUILD_ISL),y) += isl
+-tools-$(if $(CONFIG_BUILD_ALL_HOST_TOOLS)$(BUILD_LZ4_TOOLS),y) += lz4
++tools-y += lz4
+ tools-$(if $(CONFIG_BUILD_ALL_HOST_TOOLS)$(BUILD_LZO_TOOLS),y) += lzop
+ tools-$(if $(CONFIG_BUILD_ALL_HOST_TOOLS)$(BUILD_TOOLCHAIN),y) += gmp mpc mpfr
+ tools-$(if $(CONFIG_BUILD_ALL_HOST_TOOLS)$(CONFIG_TARGET_apm821xx)$(CONFIG_TARGET_gemini),y) += genext2fs
+@@ -132,7 +132,7 @@ $(curdir)/pkgconf/compile := $(curdir)/meson/compile
+ $(curdir)/quilt/compile := $(curdir)/autoconf/compile $(curdir)/findutils/compile
+ $(curdir)/sdcc/compile := $(curdir)/bison/compile
+ $(curdir)/squashfs3-lzma/compile := $(curdir)/lzma-old/compile
+-$(curdir)/squashfs4/compile := $(curdir)/xz/compile $(curdir)/zlib/compile
++$(curdir)/squashfs4/compile := $(curdir)/xz/compile $(curdir)/zlib/compile $(curdir)/lz4/compile
+ $(curdir)/util-linux/compile := $(curdir)/bison/compile $(curdir)/meson/compile
+ $(curdir)/yafut/compile := $(curdir)/cmake/compile
+ 
+diff --git a/tools/squashfs4/Makefile b/tools/squashfs4/Makefile
+index 43891a1d5d..1710925dd5 100644
+--- a/tools/squashfs4/Makefile
++++ b/tools/squashfs4/Makefile
+@@ -24,7 +24,7 @@ include $(INCLUDE_DIR)/host-build.mk
+ define Host/Compile
+ 	+$(HOST_MAKE_VARS) \
+ 	$(MAKE) $(HOST_JOBS) -C $(HOST_BUILD_DIR)/squashfs-tools \
+-		LZ4_SUPPORT=0 \
++		LZ4_SUPPORT=1 \
+ 		LZO_SUPPORT=0 \
+ 		ZSTD_SUPPORT=0 \
+ 		GZIP_SUPPORT=1 \

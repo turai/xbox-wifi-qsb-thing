@@ -1,6 +1,18 @@
+#include <spawn.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <sys/wait.h>
 
 #include "xboxd.h"
+
+#define SCAN_LIST_TIMEOUT_MS 10000
+/* iwinfo info costs rpcd ~45 ms of cpu, its fields only change with wpa events */
+#define INFO_REFRESH_MS 30000
+
+static struct blob_attr *info_cache;
+static uint64_t info_time;
+static bool info_stale;
 
 static const char *const eu_countries[] = {
 	"AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "DE", "GR", "HU", "IE",
@@ -105,6 +117,7 @@ void status_apply_event(const struct wpa_event *ev)
 {
 	struct adapter_status *st = &xb.st;
 
+	info_stale = true;
 	switch (ev->type) {
 	case WPA_EV_REMOVE:
 		st->has_bssid = false;
@@ -295,8 +308,8 @@ static void apply_completed(struct blob_attr *enc, bool is_adhoc)
 	}
 }
 
-static void apply_info(struct blob_attr *info, struct blob_attr *assoc_reply,
-		       enum wpa_state wpa, const struct wifi_iface *cfg, bool is_adhoc)
+static uint8_t apply_info(struct blob_attr *info, struct blob_attr *assoc_reply,
+			  enum wpa_state wpa, const struct wifi_iface *cfg, bool is_adhoc)
 {
 	struct adapter_status *st = &xb.st;
 	struct blob_attr *tb[__I_MAX], *assoc, *at[__A_MAX], *tx[1];
@@ -304,10 +317,13 @@ static void apply_info(struct blob_attr *info, struct blob_attr *assoc_reply,
 		{ "rate", BLOBMSG_TYPE_INT32 },
 	};
 	bool has_adhoc_signal;
-	int adhoc_signal = 0;
+	int adhoc_signal = 0, signal;
 	int8_t quality;
 
 	parse_reply(info_policy, tb, info);
+	assoc = assoc_reply ? first_assoc(assoc_reply) : NULL;
+	if (assoc)
+		parse_table(assoc_policy, at, assoc);
 
 	st->has_bssid = true;
 	if (tb[I_BSSID])
@@ -322,7 +338,11 @@ static void apply_info(struct blob_attr *info, struct blob_attr *assoc_reply,
 	else if (cfg && cfg->ssid)
 		snprintf(st->ssid, sizeof(st->ssid), "%s", cfg->ssid);
 
-	quality = clamp(tb[I_SIGNAL] ? (int32_t)blobmsg_get_u32(tb[I_SIGNAL]) : -91, -91, 0);
+	/* the cached info has a stale signal, the station entry of the ap is live */
+	signal = tb[I_SIGNAL] ? (int32_t)blobmsg_get_u32(tb[I_SIGNAL]) : -91;
+	if (!is_adhoc && assoc && at[A_SIGNAL])
+		signal = (int32_t)blobmsg_get_u32(at[A_SIGNAL]);
+	quality = clamp(signal, -91, 0);
 
 	switch (wpa) {
 	case WPA_UNKNOWN:
@@ -363,9 +383,7 @@ static void apply_info(struct blob_attr *info, struct blob_attr *assoc_reply,
 		adhoc_signal = (int32_t)blobmsg_get_u32(tb[I_QUALITY_MAX]) +
 			       (int32_t)blobmsg_get_u32(tb[I_NOISE]);
 
-	assoc = assoc_reply ? first_assoc(assoc_reply) : NULL;
 	if (assoc) {
-		parse_table(assoc_policy, at, assoc);
 		if (is_adhoc) {
 			int sig = has_adhoc_signal ? adhoc_signal : quality;
 
@@ -385,6 +403,83 @@ static void apply_info(struct blob_attr *info, struct blob_attr *assoc_reply,
 		st->avg_rssi = clamp(has_adhoc_signal ? adhoc_signal : quality, -71, -1);
 	}
 	st->radio_state = RADIO_ASSOCIATED;
+	return tb[I_CHANNEL] ? blobmsg_get_u32(tb[I_CHANNEL]) : 0;
+}
+
+static void run_uci(char *const argv[])
+{
+	extern char **environ;
+	pid_t pid;
+	int status;
+
+	if (!posix_spawn(&pid, "/sbin/uci", NULL, NULL, argv, environ))
+		waitpid(pid, &status, 0);
+}
+
+/* the uci cli commits without the config.change event rpcd sends, which would reload wireless */
+static void scan_list_store(uint16_t freq)
+{
+	char opt[48];
+
+	if (freq == xb.scan_freq)
+		return;
+	if (freq)
+		snprintf(opt, sizeof(opt), "wireless.%s.scan_list=%u", RADIO, freq);
+	else
+		snprintf(opt, sizeof(opt), "wireless.%s.scan_list", RADIO);
+	run_uci((char *[]){ "uci", "-q", freq ? "set" : "delete", opt, NULL });
+	run_uci((char *[]){ "uci", "commit", "wireless", NULL });
+	xb.scan_freq = freq;
+}
+
+void scan_list_load(void)
+{
+	char v[16];
+
+	if (!uci_get_opt("wireless", RADIO, "scan_list", v, sizeof(v)))
+		xb.scan_freq = strtoul(v, NULL, 10);
+	xb.unlinked_since = now_ms();
+}
+
+static void scan_list_check(enum wpa_state wpa, uint8_t channel)
+{
+	uint64_t now = now_ms();
+
+	if (wpa == WPA_COMPLETED) {
+		xb.unlinked_since = now;
+		if (channel >= 1 && channel <= 14)
+			scan_list_store(channel == 14 ? 2484 : 2407 + channel * 5);
+		return;
+	}
+	if (!xb.scan_freq || now - xb.unlinked_since < SCAN_LIST_TIMEOUT_MS)
+		return;
+	log_dbg("no link on %u MHz, scanning all channels", xb.scan_freq);
+	scan_list_store(0);
+	restart_wireless();
+	xb.unlinked_since = now_ms();
+}
+
+static struct blob_attr *info_get(void)
+{
+	struct blob_attr *info;
+	uint64_t now = now_ms();
+
+	if (info_cache && !info_stale && now - info_time < INFO_REFRESH_MS)
+		return info_cache;
+	info_stale = false;
+	free(info_cache);
+	info_cache = NULL;
+	if (ub_call_str("iwinfo", "info", "device", IFNAME, &info))
+		return NULL;
+	info_cache = info;
+	info_time = now;
+	return info;
+}
+
+static void info_drop(void)
+{
+	free(info_cache);
+	info_cache = NULL;
 }
 
 void status_update(void)
@@ -394,6 +489,7 @@ void status_update(void)
 	enum wpa_state wpa = WPA_UNKNOWN;
 	struct wifi_iface cfg;
 	bool up = false, has_iface, is_adhoc;
+	uint8_t channel = 0;
 	char mode[16] = "";
 
 	has_iface = radio_has_iface(&up);
@@ -405,15 +501,16 @@ void status_update(void)
 
 	if (has_iface) {
 		st->radio_state = RADIO_ASSOCIATED;
-		ub_call_str("iwinfo", "info", "device", IFNAME, &info);
+		info = info_get();
 		ub_call_str("iwinfo", "assoclist", "device", IFNAME, &assoc);
 		wpa = wpa_iface_state();
 	} else {
 		st->radio_state = RADIO_IDLE;
+		info_drop();
 	}
 
 	if (info) {
-		apply_info(info, assoc, wpa, cfg_blob ? &cfg : NULL, is_adhoc);
+		channel = apply_info(info, assoc, wpa, cfg_blob ? &cfg : NULL, is_adhoc);
 	} else if (is_adhoc) {
 		st->has_bssid = false;
 		st->auth_status = AUTH_AUTHENTICATED;
@@ -433,7 +530,11 @@ void status_update(void)
 		st->radio_state = RADIO_IDLE;
 	}
 
-	free(info);
+	if (!is_adhoc && cfg_blob && !cfg.disabled)
+		scan_list_check(wpa, channel);
+	else
+		xb.unlinked_since = now_ms();
+
 	free(assoc);
 	free(cfg_blob);
 }

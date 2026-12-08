@@ -3,10 +3,15 @@ CONFIG_TARGET_ramips_mt76x8=y
 CONFIG_TARGET_ramips_mt76x8_DEVICE_hilink_hlk-7628n=y
 CONFIG_DEVEL=y
 CONFIG_BUSYBOX_CUSTOM=y
+# CONFIG_BUSYBOX_CONFIG_CROND is not set
+# CONFIG_BUSYBOX_CONFIG_CRONTAB is not set
 # CONFIG_BPF_TOOLCHAIN_BUILD_LLVM is not set
 CONFIG_BPF_TOOLCHAIN_NONE=y
 # CONFIG_BUSYBOX_CONFIG_NSLOOKUP is not set
 # CONFIG_BUSYBOX_CONFIG_NTPD is not set
+CONFIG_BUSYBOX_CONFIG_SEEDRNG=y
+# CONFIG_PACKAGE_wpad-basic-mbedtls is not set
+CONFIG_PACKAGE_wpa-supplicant-basic-mbedtls=y
 CONFIG_IMAGEOPT=y
 # CONFIG_JSON_OVERVIEW_IMAGE_INFO is not set
 CONFIG_KERNEL_CC_OPTIMIZE_FOR_PERFORMANCE=y
@@ -17,6 +22,15 @@ CONFIG_KERNEL_CC_STACKPROTECTOR_NONE=y
 # CONFIG_KERNEL_MAGIC_SYSRQ is not set
 # CONFIG_KERNEL_SECCOMP is not set
 # CONFIG_KERNEL_STACKPROTECTOR is not set
+CONFIG_EXTERNAL_TOOLCHAIN=y
+CONFIG_TARGET_NAME="mipsel-openwrt-linux-musl"
+CONFIG_TOOLCHAIN_PREFIX="mipsel-openwrt-linux-musl-"
+CONFIG_TOOLCHAIN_ROOT="/openwrt/ext-toolchain"
+CONFIG_TOOLCHAIN_LIBC="musl"
+CONFIG_TOOLCHAIN_BIN_PATH="./usr/bin ./bin"
+CONFIG_TOOLCHAIN_INC_PATH="./usr/include ./include/fortify ./include"
+CONFIG_TOOLCHAIN_LIB_PATH="./usr/lib ./lib"
+CONFIG_CCACHE=y
 # CONFIG_PACKAGE_apk-mbedtls is not set
 # CONFIG_PACKAGE_ca-bundle is not set
 # CONFIG_PACKAGE_dnsmasq is not set
@@ -27,10 +41,11 @@ CONFIG_PACKAGE_iw-full=y
 CONFIG_PACKAGE_kmod-fs-squashfs=y
 # CONFIG_PACKAGE_kmod-gpio-button-hotplug is not set
 # CONFIG_PACKAGE_kmod-lib-crc-ccitt is not set
-CONFIG_PACKAGE_kmod-mt76=y
-CONFIG_PACKAGE_kmod-mt76x02-common=y
-CONFIG_PACKAGE_kmod-mt76x2=y
-CONFIG_PACKAGE_kmod-mt76x2-common=y
+# CONFIG_PACKAGE_kmod-mt76 is not set
+CONFIG_PACKAGE_kmod-mt7603=y
+# CONFIG_PACKAGE_kmod-mt76x02-common is not set
+# CONFIG_PACKAGE_kmod-mt76x2 is not set
+# CONFIG_PACKAGE_kmod-mt76x2-common is not set
 # CONFIG_PACKAGE_kmod-ppp is not set
 CONFIG_PACKAGE_kmod-sched-core=y
 CONFIG_PACKAGE_libiwinfo=y

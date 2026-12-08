@@ -8,6 +8,8 @@ CFG_PATH="/etc/config/xboxd"
 
 "$UCI" -q get xboxd.bridge > /dev/null && exit 0
 
+grep -qs "^config wifi-device" /etc/config/wireless || /sbin/wifi config
+
 "$TOUCH" "$CFG_PATH"
 "$UCI" -q batch <<'EOF'
 set xboxd.bridge=bridge-setup
@@ -21,6 +23,7 @@ set xboxd.settings.xdk_mode='0'
 set xboxd.console=console
 set xboxd.console.mac_addr='00:00:00:00:00:00'
 set xboxd.console.last_dhcp_ip='0.0.0.0'
+delete wireless.default_radio0
 delete network.@device[0]
 delete network.globals
 delete network.lan

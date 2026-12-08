@@ -4,7 +4,7 @@ XBOXD_ROOT_DIR := $(shell readlink -f $(CURDIR)/../../..)
 PKG_NAME := xboxd
 PKG_VERSION := 0.9.0
 PKG_RELEASE := 1
-PKG_BUILD_DEPENDS := libubox ubus
+PKG_BUILD_DEPENDS := libubox ubus ucode/host
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -21,6 +21,12 @@ endef
 
 define Package/xboxd/conffiles
 	/etc/config/xboxd
+endef
+
+define Package/xboxd/postinst
+#!/bin/sh
+[ -n "$${IPKG_INSTROOT}" ] || exit 0
+sh $(CURDIR)/files/precompile-ucode.sh "$${IPKG_INSTROOT}" $(STAGING_DIR_HOSTPKG)/bin/ucode
 endef
 
 define Build/Prepare

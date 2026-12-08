@@ -113,7 +113,6 @@
 		)
 		(capping no)
 		(filling no)
-		(zone_defaults)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -168,9 +167,10 @@
 				)
 			)
 		)
-		(property "Value" "ETH_LED"
+		(property "Value" "LED"
 			(at 0 1.83 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "0d5db47a-6272-4057-98bc-71900e0f4156")
 			(effects
 				(font
@@ -210,6 +210,53 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Function" "ETH_LED"
+			(at 0 1.83 0)
+			(layer "F.Fab")
+			(uuid "ed164608-fc57-47a4-bd7e-c1a8e82210bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Inolux"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "891bc46f-64ab-4fd8-9575-624dd49eb170")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "IN-S126AT5UW"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2490b509-549b-4caa-8bfa-ca2f449eee96")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/inolux/IN-S126AT5UW/7604902"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5215a76-d44c-4f0d-86f3-e7d98fef2799")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -378,7 +425,7 @@
 				)
 			)
 		)
-		(property "Value" "1M 1206"
+		(property "Value" "1M"
 			(at -8.36 13.19 0)
 			(layer "F.Fab")
 			(uuid "c046068f-8eb0-40c2-953e-f3b097a0dd68")
@@ -408,6 +455,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1318b5a-9886-4d36-bb4e-646f58028886")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC1206FR-071ML"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5dffc338-c918-46ff-ba0a-265e7a4d3c21")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/yageo/RC1206FR-071ML/728388"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7a8dda77-23e4-4721-955c-0a895e82783a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -523,7 +606,7 @@
 				)
 			)
 		)
-		(property "Value" "F1C2-040403W-6R8M"
+		(property "Value" "6.8uH"
 			(at 0 3.5 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -557,6 +640,42 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Signal Transformer"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba24b808-ce4a-4b67-a243-fb63f073df3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "F1C2-040403W-6R8M"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8358aa6-aa40-4304-b942-abe41873c65b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/signal-transformer/F1C2-040403W-6R8M/26264389"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2274a52e-83a7-4ff9-8f0d-9503db6d4b1f")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -633,9 +752,10 @@
 				)
 			)
 		)
-		(property "Value" "WIFI_LED"
+		(property "Value" "LED"
 			(at 0 1.83 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "fc2c9ce9-79af-4da4-9cc2-a20f3907dd90")
 			(effects
 				(font
@@ -675,6 +795,53 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Function" "WIFI_LED"
+			(at 0 1.83 0)
+			(layer "F.Fab")
+			(uuid "014d91e1-5fb2-4a8b-987c-1ad63688c0b9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Inolux"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d7c2ffe-5b9b-411d-ad44-9ec10fc75cda")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "IN-S126AT5UW"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "edb53051-862a-4956-b306-efe2de3e3d2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/inolux/IN-S126AT5UW/7604902"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d9ea6ef-416e-4378-a7eb-9d9bdcdfdb83")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -841,7 +1008,7 @@
 				)
 			)
 		)
-		(property "Value" "CL31B106KLHNNNE"
+		(property "Value" "10uF"
 			(at 0 4 90)
 			(layer "F.Fab")
 			(uuid "a59a81ed-ec88-484c-bde3-cc3adcbf14d5")
@@ -887,7 +1054,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "SAMSUNG(三星)"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -896,6 +1063,30 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL31B106KLHNNNE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ed4f2d6-4864-4039-a6cf-d26dbde7bad5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/samsung-electro-mechanics/CL31B106KLHNNNE/3888761"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b993cf7c-f445-4c8c-a9dd-4add46018df5")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -1169,7 +1360,7 @@
 				(pins "1" "2" "3" "4" "5" "6" "7" "8")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -1.77 -1.77)
@@ -1362,9 +1553,10 @@
 				)
 			)
 		)
-		(property "Value" "XBOX_ACT_LED"
+		(property "Value" "LED"
 			(at 0 1.83 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "06158769-7467-4aa4-80f9-878ec303a9c9")
 			(effects
 				(font
@@ -1404,6 +1596,53 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Function" "XBOX_ACT_LED"
+			(at 0 1.83 0)
+			(layer "F.Fab")
+			(uuid "b9b8fd0f-e64b-4dd0-bf8e-05fac9846798")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Inolux"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7a75c0dc-0940-48ce-922a-faddc211da96")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "IN-S126AT5UW"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26a3b0c4-c832-4a5e-86cb-16b12b31ea9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/inolux/IN-S126AT5UW/7604902"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a0ef5f2-d8eb-4845-a77d-36e73cee28af")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -1572,7 +1811,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF X7R 1206"
+		(property "Value" "1uF"
 			(at 0 1.85 90)
 			(layer "F.Fab")
 			(uuid "08130f66-0753-407f-8e01-e81c59099f00")
@@ -1602,6 +1841,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Walsin Technology"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6edc1bbd-4d47-40c4-b710-1b1e8e64aa9d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1206B105K250CT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef417363-fd6a-4362-9390-1fd540307d15")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/walsin-technology-corporation/1206B105K250CT/15986617"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f8e351d-01c3-4a81-a40a-bc2984162f87")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1718,7 +1993,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF X7R 1206"
+		(property "Value" "100nF"
 			(at 0 1.85 90)
 			(layer "F.Fab")
 			(uuid "183b93f7-857d-4adf-ae9a-90347d734d35")
@@ -1748,6 +2023,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Johanson Dielectrics"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3af8517-d39e-4fbd-bc93-82a216eb0b8c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AMDD251W104K1GF002E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ccf53bdf-257c-458c-be3c-ea64d68e5fa3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/johanson-dielectrics-inc/AMDD251W104K1GF002E/25580389"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ba96850-e503-44b5-a8f6-8a4299ae0f9d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1851,7 +2162,7 @@
 		(layer "F.Cu")
 		(uuid "7487ecef-00a1-4947-8a2e-6b53df77c58c")
 		(at 215.6 54.39 90)
-		(property "Reference" "TR1"
+		(property "Reference" "T1"
 			(at 0.02 -0.32 90)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -1897,6 +2208,42 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol ICC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "febfb6a0-da38-41ad-a987-168ebc2d077f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "GMG116S1603R"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f50741bc-8957-48f1-8172-6ed51bb3d029")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/amphenol-cs-commercial-products/GMG116S1603R/25672523"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92e5a447-547e-498c-9b59-fc7012c862d7")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -1959,7 +2306,7 @@
 			(at -1.905 4.37 90)
 			(size 0.76 1.91)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "unconnected-(TR1-C_TD-Pad3)")
+			(net "unconnected-(T1-C_TD-Pad3)")
 			(pinfunction "C_TD_3")
 			(pintype "passive+no_connect")
 			(uuid "7f22b1d1-4620-4280-a09e-bad6735326d3")
@@ -1968,7 +2315,7 @@
 			(at 1.905 4.37 90)
 			(size 0.76 1.91)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "unconnected-(TR1-C_RD-Pad4)")
+			(net "unconnected-(T1-C_RD-Pad4)")
 			(pinfunction "C_RD_4")
 			(pintype "passive+no_connect")
 			(uuid "aa81702d-9271-4c73-a9d8-e94d46a49313")
@@ -2356,9 +2703,10 @@
 				)
 			)
 		)
-		(property "Value" "XBOX_LINK_LED"
+		(property "Value" "LED"
 			(at 0 1.83 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "4d1984b6-0346-4ca3-8771-53874a803f65")
 			(effects
 				(font
@@ -2398,6 +2746,53 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Function" "XBOX_LINK_LED"
+			(at 0 1.83 0)
+			(layer "F.Fab")
+			(uuid "6b655834-5915-4d25-bd87-e947b9fd5272")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Inolux"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2952ade-ccae-481f-a4da-1f40e5b742de")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "IN-S126AT5UW"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d53aac61-09ac-4ebe-b9c4-0f99b2f287bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/inolux/IN-S126AT5UW/7604902"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27c6696f-6d29-4bf2-a930-b9d62f812de8")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -2566,7 +2961,7 @@
 				)
 			)
 		)
-		(property "Value" "10k 1206"
+		(property "Value" "10k"
 			(at 0 1.83 180)
 			(layer "F.Fab")
 			(uuid "14d5a51f-12c4-4d3e-a993-ac2f286d3de4")
@@ -2596,6 +2991,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7093fe5c-3ed3-4a58-9d9e-167157d91720")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC1206JR-1310KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a3ee397-c62d-4265-8aa6-f936e90c0ac1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/yageo/RC1206JR-1310KL/14286743"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91bfdf75-c9e9-4415-b0fd-f4118af1e623")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2710,7 +3141,7 @@
 				)
 			)
 		)
-		(property "Value" "C1206C226K8RACTU"
+		(property "Value" "22uF"
 			(at 0 4 0)
 			(layer "F.Fab")
 			(uuid "a48e93c1-c3d9-473e-a77b-fe3baf03b902")
@@ -2721,7 +3152,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "None"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2756,7 +3187,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KEMET(基美)"
+		(property "Manufacturer" "KEMET"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2765,6 +3196,30 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "C1206C226K8RACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5925affa-eac1-4b88-b9ff-d817f4621c6b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/kemet/C1206C226K8RACTU/5267610"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0b69f71-0911-4ceb-84ed-98134a5c2e9f")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -3044,7 +3499,7 @@
 		(path "/d893fc3a-d3c3-4de2-8c8f-ace7e10e7cc3")
 		(sheetname "/")
 		(sheetfile "qsb.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -1.77 -1.77)
@@ -3170,7 +3625,7 @@
 				)
 			)
 		)
-		(property "Value" "10k 1206"
+		(property "Value" "10k"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "ab2a43a8-7785-48b4-9228-c41f7b69fcd8")
@@ -3200,6 +3655,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8aff2bfc-a4ca-4a4a-a32b-fe73ba9782c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC1206JR-1310KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d630dec-7d6e-4027-8314-7cf2d7777c1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/yageo/RC1206JR-1310KL/14286743"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8f03281-bccb-4c0b-b46f-9efa0fa4c0ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3304,7 +3795,7 @@
 		(layer "F.Cu")
 		(uuid "d2ef5f98-851e-4030-83d6-83fd861ac147")
 		(at 208.52 29.44 180)
-		(property "Reference" "JW1"
+		(property "Reference" "J4"
 			(at 0 15.52 180)
 			(unlocked yes)
 			(layer "Dwgs.User")
@@ -3316,10 +3807,11 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "XBOX_MAGJACK"
 			(at 0 17.02 180)
 			(unlocked yes)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "a946016a-8a28-4e4c-a3aa-13f7068044f5")
 			(effects
 				(font
@@ -3475,7 +3967,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15)
-			(net "unconnected-(JW1-TERM1-Pad4)")
+			(net "unconnected-(J4-TERM1-Pad4)")
 			(pinfunction "TERM1_4")
 			(pintype "passive")
 			(uuid "55c1bb61-2c57-461a-b5df-8614cac2e8cb")
@@ -3487,7 +3979,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15)
-			(net "unconnected-(JW1-TERM2-Pad5)")
+			(net "unconnected-(J4-TERM2-Pad5)")
 			(pinfunction "TERM2_5")
 			(pintype "passive")
 			(uuid "d0e50a09-20a6-4ea5-8300-cd83672aeda6")
@@ -3639,7 +4131,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "HI-LINK(海凌科)"
+		(property "Manufacturer" "Hi-Link"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3648,6 +4140,30 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "HLK-7628N"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a52f4d98-212b-4518-a51b-4b0b87f59233")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "AliExpress" "https://www.aliexpress.com/item/1005008270802190.html"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0973e81-1989-4f95-b305-1b31c411d7e2")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -4912,7 +5428,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF X7R 1206"
+		(property "Value" "1uF"
 			(at 0 1.85 90)
 			(layer "F.Fab")
 			(uuid "27763413-2891-41aa-86d2-ab4ed5fcc833")
@@ -4942,6 +5458,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Walsin Technology"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "39673fc8-d046-403a-865b-53f0cf5b9160")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1206B105K250CT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "589c8410-3c5f-438d-ab21-e96c573ec76d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/walsin-technology-corporation/1206B105K250CT/15986617"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b23572b7-3282-41d8-85a3-0969e7aaace9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5058,7 +5610,7 @@
 				)
 			)
 		)
-		(property "Value" "100UF 6.3V"
+		(property "Value" "100uF"
 			(at 0 1.75 90)
 			(layer "F.Fab")
 			(uuid "b469f537-aa2f-4e51-acae-2af2c9f940ae")
@@ -5088,6 +5640,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d0a55ac-68a4-47e1-a565-7ff6269424ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "F930J107KAA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47c1e0dc-b3a0-476c-9e66-2b7eeda5db50")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/kyocera-avx/F930J107KAA/4005275"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f979c38-9401-4c0d-8166-575168cfab2b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5297,7 +5885,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI(德州仪器)"
+		(property "Manufacturer" "Texas Instruments"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5306,6 +5894,30 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TPS62111RSAR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64b858f1-c9cc-4a4b-b839-c3761c1e8f9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.hu/en/products/detail/texas-instruments/TPS62111RSAR/1672301"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5694d849-907b-4c32-9530-02b72b4223c2")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -32538,52 +33150,51 @@
 				(xy 207.781225 51.084588) (xy 207.782268 51.085631) (xy 207.786598 51.089961) (xy 207.786599 51.089962)
 				(xy 207.892364 51.195727) (xy 207.96096 51.235331) (xy 207.960961 51.235332) (xy 207.986684 51.250184)
 				(xy 207.986685 51.250184) (xy 207.986687 51.250185) (xy 208.021898 51.270514) (xy 208.166376 51.309226)
-				(xy 208.31595 51.309226) (xy 209.624669 51.309226) (xy 209.659605 51.314249) (xy 209.674603 51.318653)
-				(xy 209.733354 51.356398) (xy 209.734541 51.357767) (xy 209.762017 51.412628) (xy 209.763662 51.420186)
-				(xy 209.766499 51.446557) (xy 209.766499 51.643654) (xy 209.769406 51.670686) (xy 209.770125 51.677374)
-				(xy 209.770115 51.677426) (xy 209.770519 51.681781) (xy 209.774175 51.732887) (xy 209.759324 51.80116)
-				(xy 209.709929 51.850561) (xy 209.704688 51.853423) (xy 209.645251 51.868597) (xy 209.440711 51.868597)
-				(xy 209.405776 51.863574) (xy 209.373967 51.854234) (xy 209.340016 51.838361) (xy 209.242969 51.773517)
-				(xy 209.24297 51.773517) (xy 209.242968 51.773516) (xy 209.14488 51.732887) (xy 209.095831 51.71257)
-				(xy 209.095823 51.712568) (xy 209.095815 51.712566) (xy 209.095805 51.712564) (xy 208.939636 51.6815)
-				(xy 208.939634 51.6815) (xy 208.93963 51.6815) (xy 208.78037 51.6815) (xy 208.780365 51.6815) (xy 208.780363 51.6815)
-				(xy 208.624193 51.712564) (xy 208.624168 51.71257) (xy 208.47703 51.773516) (xy 208.344609 51.861997)
-				(xy 208.344596 51.862009) (xy 208.232009 51.974596) (xy 208.231997 51.974609) (xy 208.143516 52.10703)
-				(xy 208.08257 52.254168) (xy 208.082564 52.254193) (xy 208.0515 52.410362) (xy 208.0515 52.410365)
-				(xy 208.0515 52.569634) (xy 208.0515 52.569636) (xy 208.051499 52.569636) (xy 208.082564 52.725805)
-				(xy 208.082568 52.725823) (xy 208.08257 52.725831) (xy 208.093463 52.752128) (xy 208.143516 52.872968)
-				(xy 208.170178 52.91287) (xy 208.231995 53.005387) (xy 208.232001 53.005394) (xy 208.344605 53.117998)
-				(xy 208.344612 53.118004) (xy 208.47703 53.206482) (xy 208.477031 53.206482) (xy 208.477032 53.206483)
-				(xy 208.477034 53.206483) (xy 208.478052 53.207164) (xy 208.48265 53.20881) (xy 208.624169 53.26743)
-				(xy 208.67202 53.276948) (xy 208.777394 53.297908) (xy 208.779629 53.298409) (xy 208.780367 53.2985)
-				(xy 208.939631 53.2985) (xy 208.943752 53.2985) (xy 208.951605 53.296117) (xy 209.095831 53.26743)
-				(xy 209.242968 53.206483) (xy 209.314077 53.15897) (xy 209.339171 53.142202) (xy 209.371004 53.126974)
-				(xy 209.402642 53.117068) (xy 209.439693 53.111403) (xy 209.73536 53.111403) (xy 209.770295 53.116425)
-				(xy 209.792116 53.122833) (xy 209.841665 53.151046) (xy 209.844325 53.153522) (xy 209.859105 53.169974)
-				(xy 209.898462 53.222548) (xy 209.902739 53.228261) (xy 210.019796 53.315889) (xy 210.121859 53.353957)
-				(xy 210.152801 53.365498) (xy 210.156799 53.366989) (xy 210.18405 53.369918) (xy 210.184058 53.369919)
-				(xy 210.188253 53.37037) (xy 210.217345 53.373499) (xy 210.217356 53.373499) (xy 210.217358 53.3735)
-				(xy 210.217362 53.3735) (xy 212.224633 53.3735) (xy 212.224638 53.3735) (xy 212.224654 53.373499)
-				(xy 212.224663 53.373497) (xy 212.224678 53.373497) (xy 212.240702 53.371772) (xy 212.25168 53.370592)
-				(xy 212.251692 53.370594) (xy 212.251692 53.370591) (xy 212.285201 53.366989) (xy 212.289199 53.365498)
-				(xy 212.313674 53.356369) (xy 212.422204 53.315889) (xy 212.539261 53.228261) (xy 212.626889 53.111204)
-				(xy 212.677989 52.974201) (xy 212.681591 52.940692) (xy 212.684499 52.913654) (xy 212.6845 52.913637)
-				(xy 212.6845 52.056362) (xy 212.684499 52.056345) (xy 212.680912 52.022993) (xy 212.680913 52.022991)
-				(xy 212.678193 51.997699) (xy 212.677989 51.995799) (xy 212.670086 51.974611) (xy 212.650501 51.922101)
-				(xy 212.642999 51.887619) (xy 212.640993 51.85958) (xy 212.648494 51.807407) (xy 212.671074 51.746866)
-				(xy 212.684679 51.71039) (xy 212.686449 51.706322) (xy 212.686693 51.705588) (xy 212.686787 51.704737)
-				(xy 212.686987 51.704204) (xy 212.686987 51.704203) (xy 212.686988 51.704201) (xy 212.69059 51.670692)
-				(xy 212.693498 51.643654) (xy 212.693499 51.643637) (xy 212.693499 50.786362) (xy 212.693498 50.786345)
-				(xy 212.688068 50.735849) (xy 212.686988 50.725799) (xy 212.685484 50.721768) (xy 212.685482 50.721762)
-				(xy 212.685481 50.721757) (xy 212.685479 50.721754) (xy 212.655001 50.640039) (xy 212.647499 50.605557)
-				(xy 212.645493 50.577518) (xy 212.653095 50.525074) (xy 212.653155 50.524913) (xy 212.660855 50.504269)
-				(xy 212.682737 50.445602) (xy 212.684675 50.440404) (xy 212.686447 50.436329) (xy 212.687142 50.434241)
-				(xy 212.687462 50.432019) (xy 212.687699 50.427602) (xy 212.692798 50.380177) (xy 212.6928 50.380177)
-				(xy 212.692799 50.380156) (xy 212.693499 50.373655) (xy 212.693499 50.373654) (xy 212.6935 50.373637)
-				(xy 212.6935 49.516362) (xy 212.693499 49.516345) (xy 212.686989 49.455798) (xy 212.686987 49.455794)
-				(xy 212.685841 49.45094) (xy 212.682834 49.431276) (xy 212.681756 49.416212) (xy 212.696605 49.347938)
-				(xy 212.746007 49.298532) (xy 212.747814 49.297545) (xy 212.751257 49.295666) (xy 212.81068 49.2805)
-				(xy 218.38197 49.2805)
+				(xy 209.624669 51.309226) (xy 209.659605 51.314249) (xy 209.674603 51.318653) (xy 209.733354 51.356398)
+				(xy 209.734541 51.357767) (xy 209.762017 51.412628) (xy 209.763662 51.420186) (xy 209.766499 51.446557)
+				(xy 209.766499 51.643654) (xy 209.769406 51.670686) (xy 209.770125 51.677374) (xy 209.770115 51.677426)
+				(xy 209.770519 51.681781) (xy 209.774175 51.732887) (xy 209.759324 51.80116) (xy 209.709929 51.850561)
+				(xy 209.704688 51.853423) (xy 209.645251 51.868597) (xy 209.440711 51.868597) (xy 209.405776 51.863574)
+				(xy 209.373967 51.854234) (xy 209.340016 51.838361) (xy 209.242969 51.773517) (xy 209.24297 51.773517)
+				(xy 209.242968 51.773516) (xy 209.14488 51.732887) (xy 209.095831 51.71257) (xy 209.095823 51.712568)
+				(xy 209.095815 51.712566) (xy 209.095805 51.712564) (xy 208.939636 51.6815) (xy 208.939634 51.6815)
+				(xy 208.93963 51.6815) (xy 208.78037 51.6815) (xy 208.780365 51.6815) (xy 208.780363 51.6815) (xy 208.624193 51.712564)
+				(xy 208.624168 51.71257) (xy 208.47703 51.773516) (xy 208.344609 51.861997) (xy 208.344596 51.862009)
+				(xy 208.232009 51.974596) (xy 208.231997 51.974609) (xy 208.143516 52.10703) (xy 208.08257 52.254168)
+				(xy 208.082564 52.254193) (xy 208.0515 52.410362) (xy 208.0515 52.410365) (xy 208.0515 52.569634)
+				(xy 208.0515 52.569636) (xy 208.051499 52.569636) (xy 208.082564 52.725805) (xy 208.082568 52.725823)
+				(xy 208.08257 52.725831) (xy 208.093463 52.752128) (xy 208.143516 52.872968) (xy 208.170178 52.91287)
+				(xy 208.231995 53.005387) (xy 208.232001 53.005394) (xy 208.344605 53.117998) (xy 208.344612 53.118004)
+				(xy 208.47703 53.206482) (xy 208.477031 53.206482) (xy 208.477032 53.206483) (xy 208.477034 53.206483)
+				(xy 208.478052 53.207164) (xy 208.48265 53.20881) (xy 208.624169 53.26743) (xy 208.67202 53.276948)
+				(xy 208.777394 53.297908) (xy 208.779629 53.298409) (xy 208.780367 53.2985) (xy 208.939631 53.2985)
+				(xy 208.943752 53.2985) (xy 208.951605 53.296117) (xy 209.095831 53.26743) (xy 209.242968 53.206483)
+				(xy 209.314077 53.15897) (xy 209.339171 53.142202) (xy 209.371004 53.126974) (xy 209.402642 53.117068)
+				(xy 209.439693 53.111403) (xy 209.73536 53.111403) (xy 209.770295 53.116425) (xy 209.792116 53.122833)
+				(xy 209.841665 53.151046) (xy 209.844325 53.153522) (xy 209.859105 53.169974) (xy 209.898462 53.222548)
+				(xy 209.902739 53.228261) (xy 210.019796 53.315889) (xy 210.121859 53.353957) (xy 210.152801 53.365498)
+				(xy 210.156799 53.366989) (xy 210.18405 53.369918) (xy 210.184058 53.369919) (xy 210.188253 53.37037)
+				(xy 210.217345 53.373499) (xy 210.217356 53.373499) (xy 210.217358 53.3735) (xy 210.217362 53.3735)
+				(xy 212.224633 53.3735) (xy 212.224638 53.3735) (xy 212.224654 53.373499) (xy 212.224663 53.373497)
+				(xy 212.224678 53.373497) (xy 212.240702 53.371772) (xy 212.25168 53.370592) (xy 212.251692 53.370594)
+				(xy 212.251692 53.370591) (xy 212.285201 53.366989) (xy 212.289199 53.365498) (xy 212.313674 53.356369)
+				(xy 212.422204 53.315889) (xy 212.539261 53.228261) (xy 212.626889 53.111204) (xy 212.677989 52.974201)
+				(xy 212.681591 52.940692) (xy 212.684499 52.913654) (xy 212.6845 52.913637) (xy 212.6845 52.056362)
+				(xy 212.684499 52.056345) (xy 212.680912 52.022993) (xy 212.680913 52.022991) (xy 212.678193 51.997699)
+				(xy 212.677989 51.995799) (xy 212.670086 51.974611) (xy 212.650501 51.922101) (xy 212.642999 51.887619)
+				(xy 212.640993 51.85958) (xy 212.648494 51.807407) (xy 212.671074 51.746866) (xy 212.684679 51.71039)
+				(xy 212.686449 51.706322) (xy 212.686693 51.705588) (xy 212.686787 51.704737) (xy 212.686987 51.704204)
+				(xy 212.686987 51.704203) (xy 212.686988 51.704201) (xy 212.69059 51.670692) (xy 212.693498 51.643654)
+				(xy 212.693499 51.643637) (xy 212.693499 50.786362) (xy 212.693498 50.786345) (xy 212.688068 50.735849)
+				(xy 212.686988 50.725799) (xy 212.685484 50.721768) (xy 212.685482 50.721762) (xy 212.685481 50.721757)
+				(xy 212.685479 50.721754) (xy 212.655001 50.640039) (xy 212.647499 50.605557) (xy 212.645493 50.577518)
+				(xy 212.653095 50.525074) (xy 212.653155 50.524913) (xy 212.660855 50.504269) (xy 212.682737 50.445602)
+				(xy 212.684675 50.440404) (xy 212.686447 50.436329) (xy 212.687142 50.434241) (xy 212.687462 50.432019)
+				(xy 212.687699 50.427602) (xy 212.692798 50.380177) (xy 212.6928 50.380177) (xy 212.692799 50.380156)
+				(xy 212.693499 50.373655) (xy 212.693499 50.373654) (xy 212.6935 50.373637) (xy 212.6935 49.516362)
+				(xy 212.693499 49.516345) (xy 212.686989 49.455798) (xy 212.686987 49.455794) (xy 212.685841 49.45094)
+				(xy 212.682834 49.431276) (xy 212.681756 49.416212) (xy 212.696605 49.347938) (xy 212.746007 49.298532)
+				(xy 212.747814 49.297545) (xy 212.751257 49.295666) (xy 212.81068 49.2805) (xy 218.38197 49.2805)
 			)
 		)
 		(filled_polygon

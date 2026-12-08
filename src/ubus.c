@@ -1,3 +1,4 @@
+#include <signal.h>
 #include <string.h>
 
 #include "xboxd.h"
@@ -121,6 +122,9 @@ void ub_init(void)
 	xb.ubus = ubus_connect(NULL);
 	if (!xb.ubus)
 		die("error connecting to ubus");
+	/* uloop_init() hooks these for uloop_run(), which is never called here */
+	signal(SIGINT, SIG_DFL);
+	signal(SIGTERM, SIG_DFL);
 }
 
 void ub_subscribe_wpa(void)
