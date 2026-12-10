@@ -265,35 +265,32 @@ static void handle_network_list(const struct xpp_req *req)
 	static const struct blobmsg_policy policy[] = {
 		{ "results", BLOBMSG_TYPE_ARRAY },
 	};
-	struct network nets[16], tmp;
+	struct network nets[16], net;
 	struct blob_attr *reply = NULL, *tb[1], *cur;
 	uint8_t p[1 + 16 * NETWORK_LEN + 3] = { 0 };
-	size_t count = 0, seen = 0, rem, i, j;
+	size_t count = 0, rem, i, j;
 
+	/* keep the 16 strongest, strongest first */
 	if (!ub_call_str("iwinfo", "scan", "device", RADIO, &reply)) {
 		parse_reply(policy, tb, reply);
 		if (tb[0]) {
 			blobmsg_for_each_attr(cur, tb[0], rem) {
-				if (seen++ == 16)
-					break;
-				if (blobmsg_type(cur) == BLOBMSG_TYPE_TABLE &&
-				    parse_network(cur, &nets[count]))
-					count++;
+				if (blobmsg_type(cur) != BLOBMSG_TYPE_TABLE || !parse_network(cur, &net))
+					continue;
+				if (count == ARRAY_SIZE(nets) && net.signal <= nets[count - 1].signal)
+					continue;
+				j = count < ARRAY_SIZE(nets) ? count++ : count - 1;
+				for (; j > 0 && nets[j - 1].signal < net.signal; j--)
+					nets[j] = nets[j - 1];
+				nets[j] = net;
 			}
 		}
 	}
 	free(reply);
 
-	for (i = 1; i < count; i++) {
-		tmp = nets[i];
-		for (j = i; j > 0 && nets[j - 1].signal > tmp.signal; j--)
-			nets[j] = nets[j - 1];
-		nets[j] = tmp;
-	}
-
 	p[0] = count;
 	for (i = 0; i < count; i++)
-		memcpy(p + 1 + i * NETWORK_LEN, nets[count - 1 - i].rec, NETWORK_LEN);
+		memcpy(p + 1 + i * NETWORK_LEN, nets[i].rec, NETWORK_LEN);
 	xpp_send(req, XPP_NETWORK_LIST_RSP, p, (1 + count * NETWORK_LEN + 3) & ~3);
 }
 
